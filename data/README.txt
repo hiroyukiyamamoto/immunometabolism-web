@@ -50,3 +50,13 @@ ST002322 (AN003789, contrast 691)
   対照: Genotype:SCAP KO | TREATMENT:Freshly isolated (No treatment) | TIME_POINT:0hr (n=4)
   比較: Genotype:SCAP KO | TREATMENT:LPS | TIME_POINT:48hr (n=4)
   ファイル: ST002322_691_matrix.csv, ST002322_691_differential.csv, ST002322_691_samples.csv
+
+
+今後の研究追加（静的JSON構成）
+- data/catalog.json: 研究・比較条件の一覧、原著やデータ出典、詳細JSONへの相対パス。idは一意。
+- data/profiles.json: 比較IDをキーにしたマップ表示・研究横断検索用の features と data。未対応値は省略、FC算出不能の行は features に残す。
+- data/studies/<id>.json: 原著の学習用解説（result, interpretation, caution, section）、詳しい解説HTML（guideHtml）、印刷用のポイント（printPoint）。必要時に読み込み、ブラウザ内でキャッシュする。guideHtml はサイト開発者が管理する信頼できるHTMLのみ。
+- data/glossary.json: 用語集（表示名、別名一覧、説明）。
+- data/<accession>_<id>_matrix.csv, _differential.csv, _samples.csv: 実習用の静的データ。
+
+研究追加時は、既存のJSONを例に一覧・プロファイル・詳細と3つのCSVを追加し、id、サンプル群名、代謝物の対応、fold change・統計量を照合してください。通常はindex.htmlを編集する必要はありません。JSONとCSVはGitHub Pagesから配信される静的ファイルであり、Cloud RunやデータベースAPIへの依存はありません。
