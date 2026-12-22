@@ -231,7 +231,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hideGloss()});
 window.addEventListener('resize',hideGloss);window.addEventListener('scroll',hideGloss,{passive:true});
 
 
-let similarThreshold=1.5,similarMin=3,similarSort='agree',similarPathway='all',similarRequest=0;
+let similarThreshold=1.5,similarMin=3,similarSort='agree',similarPathway='all';
 const similarityPathways={
   all:{label:'中心代謝全体',ids:nodes.map(n=>n.id)},
   glycolysis:{label:'解糖系・乳酸代謝',ids:['glc','g6p','f6p','fbp','gap','pyr','lac']},
@@ -242,8 +242,6 @@ const similarityPathways={
   arginine:{label:'アルギニン代謝',ids:['arg','orn','citr']}
 };
 const selectedPathwayIds=()=>new Set(similarityPathways[similarPathway].ids);
-const similarityCacheKey=(query,threshold)=>query.id+'|'+threshold+'|'+similarPathway;
-const similarCache=new Map();
 function idmetStats(pairs,minCount){
   const counts=[0,0,0,0];
   for(const p of pairs)counts[(p.a>0?0:2)+(p.b>0?0:1)]++;
@@ -292,77 +290,25 @@ function similarLinks(){
   });
 }
 function renderSimilar(){
-  similarRequest++;
   const rows=studies.filter(t=>t.id!==study.id&&t.accession!==study.accession).map(t=>compareLocal(study,t,similarThreshold,similarMin));
   const eligible=selectedPathwayIds();
   const changed=Object.entries(study.data).filter(([id,v])=>eligible.has(id)&&Number.isFinite(v)&&Math.abs(v)>=Math.log2(similarThreshold)).length;
   const options=Object.entries(similarityPathways).map(([key,p])=>'<option value="'+esc(key)+'">'+esc(p.label)+'</option>').join('');
-  get('similar-detail').innerHTML='<h3>類似研究検索</h3><p>基準：<strong>'+esc(study.title)+'</strong> ／ '+esc(study.condition)+'</p><p>両方の比較で変動した代謝物について増加・減少の方向を照合し、同方向の変動が偏っているかを調べます。</p><div class="similar-controls"><label>比較する代謝経路<select id="similar-pathway">'+options+'</select></label><label>変動の閾値（fold change）<select id="similar-fc"><option value="1.2">1.2倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select></label><label>ORを計算する最小共通数<select id="similar-min"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label><label>並び順<select id="similar-sort"><option value="agree">同方向数（降順）</option><option value="or">log₂ OR（降順）</option><option value="rate">同方向率（降順）</option></select></label></div><h4>カタログ内の研究</h4><p class="similar-note">比較対象：<strong>'+esc(similarityPathways[similarPathway].label)+'</strong>（'+eligible.size+'物質）、基準の変動代謝物数：'+changed+'。選択経路のマップ対応物質のみ比較。基準と同じ研究は除外しています。小さな経路は共通数が少なくなり、類似性を統計的に評価できない場合があります。* は増減の一方しか観測されない場合の参考ORです。</p>'+similarTable(rows)+'<h4>Explorer全体の類似候補</h4><p>選択経路の基準変動物質だけを使い、既存データベースから候補を検索します。</p><button type="button" class="similar-button" id="similar-search">Explorerの研究を検索</button><div id="similar-remote" aria-live="polite"></div><details class="similar-details"><summary>計算方法・原著</summary><p>iDMETの2×2表に従い、共通する増加・減少代謝物の数を集計し、log₂オッズ比（OR）を計算します。ゼロセルがあれば全セルに0.5を加えます。共通数が少ない場合はORとp値を表示しません。いずれかの比較に増減の一方しかない場合、補正ORは参考値（*）として表示し、p値は表示しません。p値には少数のデータに対応するため、原著のカイ二乗検定の代わりに両側Fisher正確検定を用いています（未補正・探索的）。プラスは同方向の関連、マイナスは逆方向の関連を示します。代謝物の量の変動は代謝フラックスを直接示しません。</p><p><a href="https://doi.org/10.1186/s12859-022-05068-0" target="_blank" rel="noopener">Matsuta et al. (2022), iDMET, BMC Bioinformatics</a></p></details>';
+  get('similar-detail').innerHTML='<h3>類似研究検索</h3><p>基準：<strong>'+esc(study.title)+'</strong> ／ '+esc(study.condition)+'</p><p>両方の比較で変動した代謝物について増加・減少の方向を照合し、同方向の変動が偏っているかを調べます。</p><div class="similar-controls"><label>比較する代謝経路<select id="similar-pathway">'+options+'</select></label><label>変動の閾値（fold change）<select id="similar-fc"><option value="1.2">1.2倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select></label><label>ORを計算する最小共通数<select id="similar-min"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label><label>並び順<select id="similar-sort"><option value="agree">同方向数（降順）</option><option value="or">log₂ OR（降順）</option><option value="rate">同方向率（降順）</option></select></label></div><h4>カタログ内の研究</h4><p class="similar-note">比較対象：<strong>'+esc(similarityPathways[similarPathway].label)+'</strong>（'+eligible.size+'物質）、基準の変動代謝物数：'+changed+'。選択経路のマップ対応物質のみ比較。基準と同じ研究は除外しています。小さな経路は共通数が少なくなり、類似性を統計的に評価できない場合があります。* は増減の一方しか観測されない場合の参考ORです。</p>'+similarTable(rows)+'<details class="similar-details"><summary>計算方法・原著</summary><p>iDMETの2×2表に従い、共通する増加・減少代謝物の数を集計し、log₂オッズ比（OR）を計算します。ゼロセルがあれば全セルに0.5を加えます。共通数が少ない場合はORとp値を表示しません。いずれかの比較に増減の一方しかない場合、補正ORは参考値（*）として表示し、p値は表示しません。p値には少数のデータに対応するため、原著のカイ二乗検定の代わりに両側Fisher正確検定を用いています（未補正・探索的）。プラスは同方向の関連、マイナスは逆方向の関連を示します。代謝物の量の変動は代謝フラックスを直接示しません。</p><p><a href="https://doi.org/10.1186/s12859-022-05068-0" target="_blank" rel="noopener">Matsuta et al. (2022), iDMET, BMC Bioinformatics</a></p></details>';
   get('similar-pathway').value=similarPathway;get('similar-pathway').onchange=e=>{similarPathway=e.target.value;renderSimilar()};
   get('similar-fc').value=String(similarThreshold);get('similar-min').value=String(similarMin);get('similar-sort').value=similarSort;
   get('similar-fc').onchange=e=>{similarThreshold=Number(e.target.value);renderSimilar()};
   get('similar-min').onchange=e=>{similarMin=Number(e.target.value);renderSimilar()};
   get('similar-sort').onchange=e=>{similarSort=e.target.value;renderSimilar()};
-  get('similar-search').onclick=searchSimilar;
-  const cache=similarCache.get(similarityCacheKey(study,similarThreshold));
-  if(cache)displayRemote(cache,study,similarThreshold,similarMin);
   similarLinks();
 }
-function displayRemote(payload,query,threshold,minCount){
-  const cutoff=Math.log2(threshold),eligible=selectedPathwayIds();
-  const qMap=new Map(Object.entries(query.features).filter(([id,f])=>eligible.has(id)&&Number.isFinite(query.data[id])&&Math.abs(query.data[id])>=cutoff&&f.reported).map(([id,f])=>[f.reported,{name:byId[id].name,fc:query.data[id]}]));
-  const rows=[];
-  for(const row of payload.findings||[]){
-    if(String(row.contrast_id)===query.id||row.study_id===query.accession)continue;
-    const used=new Set(),pairs=[];
-    for(const hit of row.feature_changes||[]){
-      const q=qMap.get(hit.query_feature),v=hit.log2_ratio;
-      if(!q||hit.match_type!=='exact'||used.has(hit.reported_feature)||!Number.isFinite(v)||Math.abs(v)<cutoff)continue;
-      used.add(hit.reported_feature);pairs.push({name:q.name,a:q.fc,b:v});
-    }
-    if(pairs.length<minCount)continue;
-    rows.push({id:String(row.contrast_id),accession:row.study_id,condition:row.comparison_group+' vs '+row.control_group,url:row.study_url,...idmetStats(pairs,minCount)});
-  }
-  const ranked=similarRank(rows);
-  get('similar-remote').innerHTML='<p class="similar-note">API候補 '+(payload.returned??payload.findings?.length??0)+'／'+(payload.total_contrasts??'不明')+' 比較。正規化名の完全一致のみで'+rows.length+'比較（共通数'+minCount+'以上、同一研究を除外）。上位'+Math.min(30,rows.length)+'件を表示。API候補上限500件のため、全研究の完全順位ではありません。'+(payload.omitted?' 区切り文字を含む名前 '+payload.omitted+' 件は検索対象外。':'')+'APIはp値を算出できた変動を対象とします。名寄せされた代謝物の同一性は原著で確認してください。</p>'+similarTable(ranked.slice(0,30));
-}
-async function searchSimilar(){
-  const query=study,threshold=similarThreshold,cacheKey=similarityCacheKey(query,threshold);
-  if(similarCache.has(cacheKey)){displayRemote(similarCache.get(cacheKey),query,threshold,similarMin);return}
-  const token=++similarRequest;
-  const button=get('similar-search');button.disabled=true;
-  get('similar-remote').innerHTML='<p>検索中…</p>';
-  const cutoff=Math.log2(threshold),eligible=selectedPathwayIds();
-  const features=[...new Set(Object.entries(query.features).filter(([id,f])=>eligible.has(id)&&Number.isFinite(query.data[id])&&Math.abs(query.data[id])>=cutoff&&f.reported).map(([id,f])=>f.reported))];
-  if(!features.length){get('similar-remote').textContent='この条件で変動した対応代謝物がありません。';button.disabled=false;return}
-  // The API separates features by commas; protect names containing comma by omitting these ambiguous search keys.
-  const valid=features.filter(f=>!/[,\n;]/.test(f));
-  if(valid.length!==features.length){get('similar-remote').innerHTML='<p>一部の名前はAPIの区切り文字を含むため検索対象外です。検索中…</p>'}
-  if(!valid.length){get('similar-remote').textContent='検索できる代謝物名がありません。';button.disabled=false;return}
-  try{
-    const params=new URLSearchParams({features:valid.join(','),min_fold_change:String(threshold),max_p_value:'1',max_fdr_bh:'1',require_all:'false',limit:'500'});
-    const base=query.api.split('/api/')[0];
-    const response=await fetch(base+'/api/search/metabolites?'+params);
-    if(!response.ok)throw Error('HTTP '+response.status);
-    const payload=await response.json();
-    if(!Array.isArray(payload.findings))throw Error('応答形式が異なります');
-    payload.omitted=features.length-valid.length;
-    similarCache.set(cacheKey,payload);
-    if(token===similarRequest&&study.id===query.id){
-      displayRemote(payload,query,threshold,similarMin);
-
-    }
-  }catch(e){if(token===similarRequest)get('similar-remote').textContent='Explorerから結果を取得できませんでした。時間を置いて再試行してください。';}
-  finally{if(token===similarRequest)button.disabled=false}
-}
-
 function render(){renderMap();renderStudy();renderDetail();renderPaper();enhanceGlossary();renderPractice();renderPrint();renderSimilar()}
 function setZoom(z){zoom=Math.max(1,Math.min(2,z));svg.style.width=(zoom*100)+'%';get('reset').textContent=Math.round(zoom*100)+'%';get('minus').disabled=zoom===1;get('plus').disabled=zoom===2}
 get('plus').onclick=()=>setZoom(zoom+.25);get('minus').onclick=()=>setZoom(zoom-.25);get('reset').onclick=()=>{setZoom(1);get('map-scroll').scrollTo(0,0)};
 
 function renderAbout(){
   const studyRefs=studies.map(row=>'<li><strong>'+esc(row.accession)+'</strong> — <a href="'+esc(row.paperlink)+'" target="_blank" rel="noopener">'+esc(row.paper)+'</a> · <a href="'+esc(row.url)+'" target="_blank" rel="noopener">元データ</a><div class="small-note">'+esc(row.paperstatus)+(row.doi?' ／ DOI: '+esc(row.doi):'')+'</div></li>').join('');
-  get('about-detail').innerHTML='<h3>Immune Metabolism Catalog</h3><p>免疫細胞の中心代謝を、公開メタボロームデータ、原著論文の解説、研究横断比較、統計解析を通して学ぶためのカタログです。研究と教育、免疫代謝の自己学習を目的としています。</p><h4>サイトの構成</h4><ul class="about-list"><li><strong>代謝パスウェイマップ：</strong> 研究内の2群間での代謝物量の比較。</li><li><strong>論文・生物学的解説：</strong> 観察結果、機序の検証、著者の解釈を区別した学習用解説と用語注釈。</li><li><strong>データと解析実習：</strong> CSVの取得、PCAローディング、代謝物セットエンリッチメント、MCPの利用例。</li><li><strong>類似研究検索：</strong> 選択した代謝経路における変動方向の比較（iDMETを参考にした簡易的解析）。</li><li><strong>印刷：</strong> マップと解説を1枚の学習シートとして印刷・PDF保存。</li></ul><h4>データと解析の注意事項</h4><p>データはMetabolomics WorkbenchおよびMetaboLightsの公開データを基に、既存の <a href="https://immune-cell-metabolomics-web-121643671058.asia-northeast1.run.app/" target="_blank" rel="noopener">Immune Cell Metabolomics Explorer</a> での再解析値を使用しています。log₂FCは群平均比のlog₂、p値はWelch検定、q値は比較内BH補正です。マップの対応付けは報告名を確認して選択しています。</p><p>類似研究検索では選択経路の共通変動物質について増減の2×2表からORを計算し、原著iDMETのカイ二乗検定に代えて両側Fisher正確検定を用います。少数の共通代謝物、測定範囲の違い、名称や異性体の対応、解析条件に注意が必要です。関連する機序や代謝フラックスを直接証明するものではありません。</p><p>生物学的な解説は生成AIによる学習用の試作（未監修）です。原著に基づく内容と再解析の観察・仮説を区別し、出典を確認したうえで利用してください。</p><h4>収録研究・関連原著</h4><ol class="about-list">'+studyRefs+'</ol><h4>免疫学・免疫代謝の参考資料</h4><ol class="about-list"><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK27129/" target="_blank" rel="noopener">Janeway et al. Immunobiology (5th ed., 2001). Receptors of the innate immune system.</a></li><li><a href="https://doi.org/10.3390/metabo10110429" target="_blank" rel="noopener">Palmieri et al. (2020). Nitric Oxide in Macrophage Immunometabolism: Hiding in Plain Sight. Metabolites 10, 429.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7786975/" target="_blank" rel="noopener">Metabolic reprogramming in macrophage responses.</a></li></ol><h4>解析手法・関連文献</h4><ol class="about-list"><li><a href="https://doi.org/10.1186/1471-2105-15-51" target="_blank" rel="noopener">Yamamoto et al. (2014). Statistical hypothesis testing of factor loading in principal component analysis and its application to metabolite set enrichment analysis. BMC Bioinformatics 15, 51.</a></li><li><a href="https://doi.org/10.1186/s12859-022-05068-0" target="_blank" rel="noopener">Matsuta et al. (2022). iDMET: network-based approach for integrating differential analysis of cancer metabolomics. BMC Bioinformatics 23, 508.</a></li><li><a href="https://doi.org/10.1186/s12859-026-06456-6" target="_blank" rel="noopener">Matsuta et al. (2026). An enrichment-based approach to interpreting metabolomic data using differential metabolomic profiles within the iDMET framework. BMC Bioinformatics 27, 131.</a>（iDMET+：関連手法）</li></ol><h4>Rパッケージ・解析ツール</h4><ul class="about-list"><li><a href="https://cran.r-project.org/package=loadings" target="_blank" rel="noopener">loadings（CRAN）</a>：多変量解析のローディングと統計的検定。</li><li><a href="https://cran.r-project.org/package=mseapca" target="_blank" rel="noopener">mseapca（CRAN）</a>：代謝物セットエンリッチメント解析。</li><li><a href="https://hiroyukiyamamoto.github.io/mseapca-mcp/" target="_blank" rel="noopener">mseapca MCP</a>：AIクライアントから利用する解析ツール。</li></ul><h4>開発・公開</h4><p>Hiroyuki Yamamoto ／ <a href="https://github.com/hiroyukiyamamoto/immunometabolism-web" target="_blank" rel="noopener">GitHub</a></p>';
+  get('about-detail').innerHTML='<h3>Immune Metabolism Catalog</h3><p>免疫細胞の中心代謝を、公開メタボロームデータ、原著論文の解説、研究横断比較、統計解析を通して学ぶためのカタログです。研究と教育、免疫代謝の自己学習を目的としています。</p><h4>サイトの構成</h4><ul class="about-list"><li><strong>代謝パスウェイマップ：</strong> 研究内の2群間での代謝物量の比較。</li><li><strong>論文・生物学的解説：</strong> 観察結果、機序の検証、著者の解釈を区別した学習用解説と用語注釈。</li><li><strong>データと解析実習：</strong> CSVの取得、PCAローディング、代謝物セットエンリッチメント、MCPの利用例。</li><li><strong>類似研究検索：</strong> 選択した代謝経路における変動方向の比較（iDMETを参考にした簡易的解析）。</li><li><strong>印刷：</strong> マップと解説を1枚の学習シートとして印刷・PDF保存。</li></ul><h4>データと解析の注意事項</h4><p>データはMetabolomics WorkbenchおよびMetaboLightsの公開データを基に、既存の <a href="https://immune-cell-metabolomics-web-121643671058.asia-northeast1.run.app/" target="_blank" rel="noopener">Immune Cell Metabolomics Explorer</a> での再解析値を使用しています。log₂FCは群平均比のlog₂、p値はWelch検定、q値は比較内BH補正です。マップの対応付けは報告名を確認して選択しています。</p><p>類似研究検索はカタログ収録済みの比較に限定し、ブラウザ内で計算します。選択経路の共通変動物質について増減の2×2表からORを計算し、原著iDMETのカイ二乗検定に代えて両側Fisher正確検定を用います。少数の共通代謝物、測定範囲の違い、名称や異性体の対応、解析条件に注意が必要です。関連する機序や代謝フラックスを直接証明するものではありません。</p><p>生物学的な解説は生成AIによる学習用の試作（未監修）です。原著に基づく内容と再解析の観察・仮説を区別し、出典を確認したうえで利用してください。</p><h4>収録研究・関連原著</h4><ol class="about-list">'+studyRefs+'</ol><h4>免疫学・免疫代謝の参考資料</h4><ol class="about-list"><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK27129/" target="_blank" rel="noopener">Janeway et al. Immunobiology (5th ed., 2001). Receptors of the innate immune system.</a></li><li><a href="https://doi.org/10.3390/metabo10110429" target="_blank" rel="noopener">Palmieri et al. (2020). Nitric Oxide in Macrophage Immunometabolism: Hiding in Plain Sight. Metabolites 10, 429.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7786975/" target="_blank" rel="noopener">Metabolic reprogramming in macrophage responses.</a></li></ol><h4>解析手法・関連文献</h4><ol class="about-list"><li><a href="https://doi.org/10.1186/1471-2105-15-51" target="_blank" rel="noopener">Yamamoto et al. (2014). Statistical hypothesis testing of factor loading in principal component analysis and its application to metabolite set enrichment analysis. BMC Bioinformatics 15, 51.</a></li><li><a href="https://doi.org/10.1186/s12859-022-05068-0" target="_blank" rel="noopener">Matsuta et al. (2022). iDMET: network-based approach for integrating differential analysis of cancer metabolomics. BMC Bioinformatics 23, 508.</a></li><li><a href="https://doi.org/10.1186/s12859-026-06456-6" target="_blank" rel="noopener">Matsuta et al. (2026). An enrichment-based approach to interpreting metabolomic data using differential metabolomic profiles within the iDMET framework. BMC Bioinformatics 27, 131.</a>（iDMET+：関連手法）</li></ol><h4>Rパッケージ・解析ツール</h4><ul class="about-list"><li><a href="https://cran.r-project.org/package=loadings" target="_blank" rel="noopener">loadings（CRAN）</a>：多変量解析のローディングと統計的検定。</li><li><a href="https://cran.r-project.org/package=mseapca" target="_blank" rel="noopener">mseapca（CRAN）</a>：代謝物セットエンリッチメント解析。</li><li><a href="https://hiroyukiyamamoto.github.io/mseapca-mcp/" target="_blank" rel="noopener">mseapca MCP</a>：AIクライアントから利用する解析ツール。</li></ul><h4>開発・公開</h4><p>Hiroyuki Yamamoto ／ <a href="https://github.com/hiroyukiyamamoto/immunometabolism-web" target="_blank" rel="noopener">GitHub</a></p>';
 }
 
 const views=['map','paper','practice','similar','print','about'];
