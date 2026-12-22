@@ -1,0 +1,107 @@
+[
+  {
+    "id": "180",
+    "cell": "マクロファージ",
+    "title": "ST001283 · LPS 24 h",
+    "condition": "LPS 100 ng/mL (24 h) vs 無刺激 (24 h)",
+    "control": "Hours:24 | LPS (ng/mL):-",
+    "comparison": "Hours:24 | LPS (ng/mL):100",
+    "n": [
+      10,
+      10
+    ],
+    "accession": "ST001283",
+    "analysis": "AN002127",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001283",
+    "paper": "Palmieri et al. Nature Communications (2020)",
+    "doi": "10.1038/s41467-020-14433-7",
+    "paperlink": "https://doi.org/10.1038/s41467-020-14433-7",
+    "paperstatus": "関連原著（論文はプロジェクトPR000867を記載）",
+    "detail": "studies/180.json"
+  },
+  {
+    "id": "2433",
+    "cell": "マクロファージ",
+    "title": "MTBLS570 · M1分極",
+    "condition": "M1 (primed and activated) vs M0",
+    "control": "Dataset: Dataset 2 | Inflammation: M0",
+    "comparison": "Dataset: Dataset 2 | Inflammation: M1 (primed and activated)",
+    "n": [
+      4,
+      4
+    ],
+    "accession": "MTBLS570",
+    "analysis": "MTBLS570_01",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS570",
+    "paper": "Rattigan et al. PLOS ONE (2018)",
+    "doi": "10.1371/journal.pone.0194126",
+    "paperlink": "https://doi.org/10.1371/journal.pone.0194126",
+    "paperstatus": "原著のデータ公開欄とアクセッション一致",
+    "detail": "studies/2433.json"
+  },
+  {
+    "id": "665",
+    "cell": "マクロファージ",
+    "title": "ST001835 · LPS + IFNγ",
+    "condition": "LPS_IFNG 24 h vs NT 72 h",
+    "control": "hours:72 | treatment:NT",
+    "comparison": "hours:24 | treatment:LPS_IFNG",
+    "n": [
+      3,
+      3
+    ],
+    "accession": "ST001835",
+    "analysis": "AN002977",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001835",
+    "paper": "Use of integrated metabolomics… J Leukoc Biol (2022)",
+    "doi": "10.1002/JLB.6A1120-744R",
+    "paperlink": "https://doi.org/10.1002/JLB.6A1120-744R",
+    "paperstatus": "原著のデータ公開欄とアクセッション一致",
+    "detail": "studies/665.json"
+  },
+  {
+    "id": "2132",
+    "cell": "マクロファージ",
+    "title": "MTBLS15973 · CPXV感染 24 h",
+    "condition": "CPXV24h vs UI（未感染）",
+    "control": "Group: UI",
+    "comparison": "Group: CPXV24h",
+    "n": [
+      6,
+      6
+    ],
+    "accession": "MTBLS15973",
+    "analysis": "MTBLS15973_01",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS15973",
+    "paper": "公開データセット（原著の対応未確認）",
+    "doi": "",
+    "paperlink": "https://www.omicsdi.org/dataset/metabolights_dataset/MTBLS15973",
+    "paperstatus": "論文未照合",
+    "detail": "studies/2132.json"
+  },
+  {
+    "id": "691",
+    "cell": "B細胞",
+    "title": "ST002322 · SCAP KO B細胞 LPS 48 h",
+    "condition": "SCAP KO LPS 48 h vs SCAP KO fresh 0 h",
+    "control": "Genotype:SCAP KO | TREATMENT:Freshly isolated (No treatment) | TIME_POINT:0hr",
+    "comparison": "Genotype:SCAP KO | TREATMENT:LPS | TIME_POINT:48hr",
+    "n": [
+      4,
+      4
+    ],
+    "accession": "ST002322",
+    "analysis": "AN003789",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002322",
+    "paper": "Luo et al. Nature Immunology (2023)",
+    "doi": "10.1038/s41590-022-01376-y",
+    "paperlink": "https://doi.org/10.1038/s41590-022-01376-y",
+    "paperstatus": "関連原著（実験条件・研究主題一致、アクセッション未照合）",
+    "detail": "studies/691.json"
+  }
+]
