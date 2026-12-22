@@ -1,0 +1,21 @@
+﻿study_id,analysis_id,ion_mode,target_omics,sample_id,class,auto_control_candidate,auto_time_zero_candidate,study_treatment_summary,study_has_explicit_time_zero,study_has_control,source_file,source_row
+ST001283,AN002127,Positive,Metabolomics,1 - Wild Type BMM_011,Hours:24 | LPS (ng/mL):-,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,2
+ST001283,AN002127,Positive,Metabolomics,1 - Wild Type BMM_012,Hours:24 | LPS (ng/mL):-,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,3
+ST001283,AN002127,Positive,Metabolomics,1 - Wild Type BMM_013,Hours:24 | LPS (ng/mL):-,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,4
+ST001283,AN002127,Positive,Metabolomics,1 - Wild Type BMM_014,Hours:24 | LPS (ng/mL):-,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,5
+ST001283,AN002127,Positive,Metabolomics,1 - Wild Type BMM_015,Hours:24 | LPS (ng/mL):-,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,6
+ST001283,AN002127,Positive,Metabolomics,5 - NOS2/ BMM_001,Hours:24 | LPS (ng/mL):-,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,7
+ST001283,AN002127,Positive,Metabolomics,5 - NOS2/ BMM_002,Hours:24 | LPS (ng/mL):-,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,8
+ST001283,AN002127,Positive,Metabolomics,5 - NOS2/ BMM_003,Hours:24 | LPS (ng/mL):-,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,9
+ST001283,AN002127,Positive,Metabolomics,5 - NOS2/ BMM_004,Hours:24 | LPS (ng/mL):-,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,10
+ST001283,AN002127,Positive,Metabolomics,5 - NOS2/ BMM_005,Hours:24 | LPS (ng/mL):-,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,11
+ST001283,AN002127,Positive,Metabolomics,2 - Wild Type BMM + LPS_016,Hours:24 | LPS (ng/mL):100,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,12
+ST001283,AN002127,Positive,Metabolomics,2 - Wild Type BMM + LPS_017,Hours:24 | LPS (ng/mL):100,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,13
+ST001283,AN002127,Positive,Metabolomics,2 - Wild Type BMM + LPS_018,Hours:24 | LPS (ng/mL):100,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,14
+ST001283,AN002127,Positive,Metabolomics,2 - Wild Type BMM + LPS_019,Hours:24 | LPS (ng/mL):100,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,15
+ST001283,AN002127,Positive,Metabolomics,2 - Wild Type BMM + LPS_020,Hours:24 | LPS (ng/mL):100,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,16
+ST001283,AN002127,Positive,Metabolomics,6 - NOS2/ BMM + LPS_006,Hours:24 | LPS (ng/mL):100,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,17
+ST001283,AN002127,Positive,Metabolomics,6 - NOS2/ BMM + LPS_007,Hours:24 | LPS (ng/mL):100,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,18
+ST001283,AN002127,Positive,Metabolomics,6 - NOS2/ BMM + LPS_008,Hours:24 | LPS (ng/mL):100,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,19
+ST001283,AN002127,Positive,Metabolomics,6 - NOS2/ BMM + LPS_009,Hours:24 | LPS (ng/mL):100,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,20
+ST001283,AN002127,Positive,Metabolomics,6 - NOS2/ BMM + LPS_010,Hours:24 | LPS (ng/mL):100,False,False,LPS（無刺激との比較）,なし,あり,matrices\ST001283\AN002127_datatable.tsv,21
