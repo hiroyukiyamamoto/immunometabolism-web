@@ -1,0 +1,13 @@
+﻿study_id,analysis_id,sample_id,class,auto_control_candidate,auto_time_zero_candidate,study_treatment_summary,study_has_explicit_time_zero,study_has_control,source_file
+MTBLS15973,MTBLS15973_01,CPXV24h_1,Group: CPXV24h,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
+MTBLS15973,MTBLS15973_01,CPXV24h_2,Group: CPXV24h,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
+MTBLS15973,MTBLS15973_01,CPXV24h_3,Group: CPXV24h,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
+MTBLS15973,MTBLS15973_01,CPXV24h_4,Group: CPXV24h,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
+MTBLS15973,MTBLS15973_01,CPXV24h_5,Group: CPXV24h,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
+MTBLS15973,MTBLS15973_01,CPXV24h_6,Group: CPXV24h,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
+MTBLS15973,MTBLS15973_01,U2_1,Group: UI,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
+MTBLS15973,MTBLS15973_01,U2_2,Group: UI,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
+MTBLS15973,MTBLS15973_01,U2_3,Group: UI,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
+MTBLS15973,MTBLS15973_01,U2_4,Group: UI,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
+MTBLS15973,MTBLS15973_01,U2_5,Group: UI,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
+MTBLS15973,MTBLS15973_01,U2_6,Group: UI,False,False,cowpox virus infection,no_explicit_time_zero,unclear,matrices\MTBLS15973\m_MTBLS15973_LC-MS_alternating_hilic_v2_maf.tsv
