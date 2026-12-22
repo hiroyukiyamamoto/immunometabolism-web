@@ -1,0 +1,41 @@
+﻿study_id,analysis_id,ion_mode,target_omics,sample_id,class,auto_control_candidate,auto_time_zero_candidate,study_treatment_summary,study_has_explicit_time_zero,study_has_control,source_file,source_row
+ST002322,AN003789,Both,Lipidomics,KO_CD40_24hr_1,Genotype:SCAP KO | TREATMENT:anti-CD40 | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,2
+ST002322,AN003789,Both,Lipidomics,KO_CD40_24hr_2,Genotype:SCAP KO | TREATMENT:anti-CD40 | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,3
+ST002322,AN003789,Both,Lipidomics,KO_CD40_24hr_3,Genotype:SCAP KO | TREATMENT:anti-CD40 | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,4
+ST002322,AN003789,Both,Lipidomics,KO_CD40_24hr_4,Genotype:SCAP KO | TREATMENT:anti-CD40 | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,5
+ST002322,AN003789,Both,Lipidomics,KO_CD40_48hr_1,Genotype:SCAP KO | TREATMENT:anti-CD40 | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,6
+ST002322,AN003789,Both,Lipidomics,KO_CD40_48hr_2,Genotype:SCAP KO | TREATMENT:anti-CD40 | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,7
+ST002322,AN003789,Both,Lipidomics,KO_CD40_48hr_3,Genotype:SCAP KO | TREATMENT:anti-CD40 | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,8
+ST002322,AN003789,Both,Lipidomics,KO_CD40_48hr_4,Genotype:SCAP KO | TREATMENT:anti-CD40 | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,9
+ST002322,AN003789,Both,Lipidomics,KO_0hr_1,Genotype:SCAP KO | TREATMENT:Freshly isolated (No treatment) | TIME_POINT:0hr,False,True,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,10
+ST002322,AN003789,Both,Lipidomics,KO_0hr_2,Genotype:SCAP KO | TREATMENT:Freshly isolated (No treatment) | TIME_POINT:0hr,False,True,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,11
+ST002322,AN003789,Both,Lipidomics,KO_0hr_3,Genotype:SCAP KO | TREATMENT:Freshly isolated (No treatment) | TIME_POINT:0hr,False,True,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,12
+ST002322,AN003789,Both,Lipidomics,KO_0hr_4,Genotype:SCAP KO | TREATMENT:Freshly isolated (No treatment) | TIME_POINT:0hr,False,True,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,13
+ST002322,AN003789,Both,Lipidomics,KO_LPS_24hr_1,Genotype:SCAP KO | TREATMENT:LPS | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,14
+ST002322,AN003789,Both,Lipidomics,KO_LPS_24hr_2,Genotype:SCAP KO | TREATMENT:LPS | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,15
+ST002322,AN003789,Both,Lipidomics,KO_LPS_24hr_3,Genotype:SCAP KO | TREATMENT:LPS | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,16
+ST002322,AN003789,Both,Lipidomics,KO_LPS_24hr_4,Genotype:SCAP KO | TREATMENT:LPS | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,17
+ST002322,AN003789,Both,Lipidomics,KO_LPS_48hr_1,Genotype:SCAP KO | TREATMENT:LPS | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,18
+ST002322,AN003789,Both,Lipidomics,KO_LPS_48hr_2,Genotype:SCAP KO | TREATMENT:LPS | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,19
+ST002322,AN003789,Both,Lipidomics,KO_LPS_48hr_3,Genotype:SCAP KO | TREATMENT:LPS | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,20
+ST002322,AN003789,Both,Lipidomics,KO_LPS_48hr_4,Genotype:SCAP KO | TREATMENT:LPS | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,21
+ST002322,AN003789,Both,Lipidomics,WT_CD40_24hr_1,Genotype:WT | TREATMENT:anti-CD40 | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,22
+ST002322,AN003789,Both,Lipidomics,WT_CD40_24hr_2,Genotype:WT | TREATMENT:anti-CD40 | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,23
+ST002322,AN003789,Both,Lipidomics,WT_CD40_24hr_3,Genotype:WT | TREATMENT:anti-CD40 | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,24
+ST002322,AN003789,Both,Lipidomics,WT_CD40_24hr_4,Genotype:WT | TREATMENT:anti-CD40 | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,25
+ST002322,AN003789,Both,Lipidomics,WT_CD40_48hr_1,Genotype:WT | TREATMENT:anti-CD40 | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,26
+ST002322,AN003789,Both,Lipidomics,WT_CD40_48hr_2,Genotype:WT | TREATMENT:anti-CD40 | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,27
+ST002322,AN003789,Both,Lipidomics,WT_CD40_48hr_3,Genotype:WT | TREATMENT:anti-CD40 | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,28
+ST002322,AN003789,Both,Lipidomics,WT_CD40_48hr_4,Genotype:WT | TREATMENT:anti-CD40 | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,29
+ST002322,AN003789,Both,Lipidomics,WT_0hr_1,Genotype:WT | TREATMENT:Freshly isolated (No treatment) | TIME_POINT:0hr,False,True,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,30
+ST002322,AN003789,Both,Lipidomics,WT_0hr_2,Genotype:WT | TREATMENT:Freshly isolated (No treatment) | TIME_POINT:0hr,False,True,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,31
+ST002322,AN003789,Both,Lipidomics,WT_0hr_3,Genotype:WT | TREATMENT:Freshly isolated (No treatment) | TIME_POINT:0hr,False,True,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,32
+ST002322,AN003789,Both,Lipidomics,WT_0hr_4,Genotype:WT | TREATMENT:Freshly isolated (No treatment) | TIME_POINT:0hr,False,True,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,33
+ST002322,AN003789,Both,Lipidomics,WT_LPS_24hr_1,Genotype:WT | TREATMENT:LPS | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,34
+ST002322,AN003789,Both,Lipidomics,WT_LPS_24hr_2,Genotype:WT | TREATMENT:LPS | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,35
+ST002322,AN003789,Both,Lipidomics,WT_LPS_24hr_3,Genotype:WT | TREATMENT:LPS | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,36
+ST002322,AN003789,Both,Lipidomics,WT_LPS_24hr_4,Genotype:WT | TREATMENT:LPS | TIME_POINT:24hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,37
+ST002322,AN003789,Both,Lipidomics,WT_LPS_48hr_1,Genotype:WT | TREATMENT:LPS | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,38
+ST002322,AN003789,Both,Lipidomics,WT_LPS_48hr_2,Genotype:WT | TREATMENT:LPS | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,39
+ST002322,AN003789,Both,Lipidomics,WT_LPS_48hr_3,Genotype:WT | TREATMENT:LPS | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,40
+ST002322,AN003789,Both,Lipidomics,WT_LPS_48hr_4,Genotype:WT | TREATMENT:LPS | TIME_POINT:48hr,False,False,LPS、抗CD40,あり,あり,matrices\ST002322\AN003789_datatable.tsv,41
