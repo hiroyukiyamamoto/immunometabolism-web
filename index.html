@@ -57,18 +57,18 @@ header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-wid
   body.print-mode .print-map-caption{font-size:7.5pt}
   body.print-mode .print-map-figure .legend{font-size:7.5pt}
 }
-.gloss-trigger{font:inherit;color:inherit;display:inline;padding:0;margin:0;background:none;border:0;border-bottom:1px dotted #32877b;border-radius:0;cursor:help;line-height:inherit;text-align:inherit}.gloss-trigger:hover,.gloss-trigger:focus-visible{color:var(--teal);background:#e6f3ef}.gloss-tooltip{position:fixed;z-index:1000;width:340px;max-width:calc(100vw - 24px);background:#193b38;color:#fff;padding:12px 14px;border-radius:8px;box-shadow:0 4px 18px #0003;font-size:13px;line-height:1.65;pointer-events:none}.gloss-tooltip[hidden]{display:none}.gloss-tooltip strong{display:block;font-size:14px;margin-bottom:4px;color:#cbece4}.gloss-hint{margin:10px 0 5px;color:var(--muted);font-size:12px}.gloss-hint a{color:var(--teal)}@media print{.gloss-tooltip,.gloss-hint{display:none!important}.gloss-trigger{border:none;color:inherit;background:none}}</style>
+.gloss-trigger{font:inherit;color:inherit;display:inline;padding:0;margin:0;background:none;border:0;border-bottom:1px dotted #32877b;border-radius:0;cursor:help;line-height:inherit;text-align:inherit}.gloss-trigger:hover,.gloss-trigger:focus-visible{color:var(--teal);background:#e6f3ef}.gloss-tooltip{position:fixed;z-index:1000;width:340px;max-width:calc(100vw - 24px);background:#193b38;color:#fff;padding:12px 14px;border-radius:8px;box-shadow:0 4px 18px #0003;font-size:13px;line-height:1.65;pointer-events:none}.gloss-tooltip[hidden]{display:none}.gloss-tooltip strong{display:block;font-size:14px;margin-bottom:4px;color:#cbece4}.gloss-hint{margin:10px 0 5px;color:var(--muted);font-size:12px}.gloss-hint a{color:var(--teal)}@media print{.gloss-tooltip,.gloss-hint{display:none!important}.gloss-trigger{border:none;color:inherit;background:none}}.similar-panel{padding:20px}.similar-panel h3{font-size:18px;margin:0 0 8px}.similar-panel h4{font-size:14px;color:var(--teal);margin:18px 0 7px}.similar-panel p{font-size:13px;margin:6px 0}.similar-panel a{color:var(--teal);text-underline-offset:3px}.similar-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;background:#f4f8f6;border:1px solid var(--line);padding:12px;border-radius:8px;margin:12px 0}.similar-controls label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}.similar-controls select{min-width:110px}.similar-button{border:1px solid #bdd6cf;background:#eaf5f1;color:var(--teal);font-size:13px;font-weight:650;padding:10px 13px;border-radius:6px}.similar-button:hover{background:#dceee7}.similar-button:disabled{opacity:.6;cursor:default}.similar-table-wrap{overflow-x:auto}.similar-table{min-width:640px;width:100%;border-collapse:collapse;font-size:12px}.similar-table th,.similar-table td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}.similar-table th{background:#f0f6f3;font-size:11px;color:#47645f}.similar-table td:first-child,.similar-table th:first-child{text-align:left;width:42%}.sim-positive{color:#a34f3c;font-weight:700}.sim-negative{color:#346ba5;font-weight:700}.similar-details{border:1px solid var(--line);padding:10px 12px;border-radius:7px;margin-top:8px;font-size:12px}.similar-details summary{cursor:pointer;color:var(--teal);font-weight:650}.sim-count{display:inline-block;margin:5px 4px 4px 0;padding:4px 7px;border-radius:4px;background:#eef3f1}.sim-mini{border-collapse:collapse;width:100%;font-size:12px;margin:8px 0}.sim-mini th,.sim-mini td{border-bottom:1px solid var(--line);text-align:right;padding:5px}.sim-mini th:first-child,.sim-mini td:first-child{text-align:left}.similar-note{font-size:12px!important;color:var(--muted)}.similar-mode .sidebar{display:none}.similar-mode .layout{grid-template-columns:minmax(0,1fr)}@media(max-width:760px){.similar-panel{padding:14px}.view-tabs button{flex:0 0 auto}}</style>
 </head>
 <body>
 <header><div class="header-inner"><div class="brand"><div class="brand-icon"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l8 7 8-8M16 16l-7 8m7-8 8 9"/><circle cx="8" cy="9" r="3" fill="#e0efeb"/><circle cx="24" cy="8" r="3" fill="#e0efeb"/><circle cx="16" cy="16" r="3" fill="#e0efeb"/><circle cx="9" cy="24" r="3" fill="#e0efeb"/><circle cx="24" cy="25" r="3" fill="#e0efeb"/></svg></div><div><h1>Immune Metabolism Catalog</h1><p>免疫代謝の研究データを中心代謝マップで読み解く</p></div></div><span class="demo">PROTOTYPE · 実データ5比較</span></div></header>
 <main class="container"><div class="intro"><div><h2>Central metabolism</h2><p id="view-description">研究条件を選択して代謝物の変動を表示します。代謝物をクリックすると詳細が確認できます。</p></div></div>
 <section class="filters" aria-label="研究条件"><div class="field"><label for="cell">免疫細胞</label><select id="cell"></select></div><div class="field study"><label for="study">研究・比較条件</label><select id="study"></select></div><div class="field map-only"><label for="mode">表示</label><select id="mode"><option value="all">すべての代謝物</option><option value="measured">対応代謝物を強調</option><option value="significant">BH q &lt; 0.05 を強調</option><option value="pathway">パスウェイのみ</option></select></div><div class="field search-wrap map-only"><label for="search">代謝物を検索</label><input id="search" placeholder="例：Succinate" autocomplete="off" aria-label="代謝物を検索"></div></section>
-<nav class="view-tabs" role="tablist" aria-label="学習コンテンツ"><button id="tab-map" role="tab" aria-selected="true" aria-controls="view-map" type="button">代謝パスウェイマップ</button><button id="tab-paper" role="tab" aria-selected="false" aria-controls="view-paper" tabindex="-1" type="button">論文・生物学的解説</button><button id="tab-practice" role="tab" aria-selected="false" aria-controls="view-practice" tabindex="-1" type="button">データと解析実習</button><button id="tab-print" role="tab" aria-selected="false" aria-controls="view-print" tabindex="-1" type="button">印刷</button></nav>
+<nav class="view-tabs" role="tablist" aria-label="学習コンテンツ"><button id="tab-map" role="tab" aria-selected="true" aria-controls="view-map" type="button">代謝パスウェイマップ</button><button id="tab-paper" role="tab" aria-selected="false" aria-controls="view-paper" tabindex="-1" type="button">論文・生物学的解説</button><button id="tab-practice" role="tab" aria-selected="false" aria-controls="view-practice" tabindex="-1" type="button">データと解析実習</button><button id="tab-similar" role="tab" aria-selected="false" aria-controls="view-similar" tabindex="-1" type="button">類似研究（iDMET）</button><button id="tab-print" role="tab" aria-selected="false" aria-controls="view-print" tabindex="-1" type="button">印刷</button></nav>
 <div class="layout"><div class="tab-content"><section class="panel tab-panel" id="view-map" role="tabpanel" aria-labelledby="tab-map" tabindex="0"><div class="map-header"><div><h3>代謝パスウェイマップ</h3><p id="map-subtitle"></p></div><div class="toolbar" aria-label="ズーム"><button id="minus" title="縮小" aria-label="縮小">−</button><button id="reset" title="標準表示" aria-label="標準表示">100%</button><button id="plus" title="拡大" aria-label="拡大">+</button></div></div>
 <div class="legend"><span><i class="swatch" style="background:#f9d0c6;border-color:#d98d7c"></i>増加</span><span><i class="swatch" style="background:#d4e6f8;border-color:#8db1d4"></i>減少</span><span><i class="swatch" style="background:#e8eeec"></i>変動小</span><span><i class="swatch" style="background:white;border-style:dashed"></i>対応なし / FCなし</span><span>色：log₂ fold change</span><span class="sig-key">★ BH q &lt; 0.05</span></div><div class="stat-strip" id="counts"></div>
 <div class="map-scroll" id="map-scroll"><svg id="map" viewBox="0 0 1060 760" role="group" aria-label="中心代謝パスウェイマップ"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#9aabaa"/></marker></defs></svg></div><div class="map-footer"><span>模式図：中間反応・補因子・細胞内区画の一部を省略。</span><span>変動小：|log₂FC| &lt; 0.3（表示上の基準、非有意と同義ではない）</span></div><div class="map-footer"><button type="button" class="detail-link" id="read-guide">論文・生物学的解説を読む →</button></div></section>
 <section class="panel tab-panel" id="view-paper" role="tabpanel" aria-labelledby="tab-paper" tabindex="0" hidden><section class="paper-panel" id="guide-detail"></section></section>
-<section class="panel tab-panel" id="view-practice" role="tabpanel" aria-labelledby="tab-practice" tabindex="0" hidden><section class="practice-panel" id="practice-detail"></section></section><section class="panel tab-panel" id="view-print" role="tabpanel" aria-labelledby="tab-print" tabindex="0" hidden><div class="print-preview-toolbar"><p>A4横向きの学習シート。印刷ダイアログでPDFとして保存できます。</p><button type="button" class="print-action" id="print-page">印刷・PDF保存</button></div><article class="print-sheet" id="print-sheet"></article></section></div>
+<section class="panel tab-panel" id="view-practice" role="tabpanel" aria-labelledby="tab-practice" tabindex="0" hidden><section class="practice-panel" id="practice-detail"></section></section><section class="panel tab-panel" id="view-similar" role="tabpanel" aria-labelledby="tab-similar" tabindex="0" hidden><section class="similar-panel" id="similar-detail"></section></section><section class="panel tab-panel" id="view-print" role="tabpanel" aria-labelledby="tab-print" tabindex="0" hidden><div class="print-preview-toolbar"><p>A4横向きの学習シート。印刷ダイアログでPDFとして保存できます。</p><button type="button" class="print-action" id="print-page">印刷・PDF保存</button></div><article class="print-sheet" id="print-sheet"></article></section></div>
 <aside class="sidebar"><section class="panel side-card"><h3>選択中の研究</h3><div id="study-detail"></div></section><section class="panel side-card map-only"><h3>代謝物の詳細</h3><div id="metabolite-detail" aria-live="polite"></div></section></aside></div>
 </main><div id="gloss-tooltip" class="gloss-tooltip" role="tooltip" hidden></div>
 <script>
@@ -192,7 +192,7 @@ function renderPrint(){
 
 const glossary=[["マクロファージ",["マクロファージ"],"細菌や死んだ細胞などを取り込み、分解する白血球の一種。炎症を起こす信号を出すほか、炎症の収束や組織修復にも関わります。"],["自然免疫",["自然免疫"],"病原体や細胞の損傷を共通の特徴から認識して、すばやく反応する免疫の仕組みです。マクロファージや好中球などが担います。"],["獲得免疫",["獲得免疫","適応免疫"],"T細胞とB細胞などを中心に、特定の抗原を識別して反応する免疫。免疫記憶を形成できます。"],["炎症",["炎症性","炎症"],"感染や組織の損傷などに対する防御反応です。免疫細胞が集まり、サイトカインなどを介して病原体の除去や修復を進めます。"],["免疫応答",["免疫応答","免疫反応"],"病原体などの刺激を認識し、免疫細胞や分子が働いて生体を守る一連の反応です。"],["LPS（リポ多糖）",["リポ多糖","LPS"],"グラム陰性菌の外膜に由来する成分。免疫細胞のTLR4などを介して自然免疫を刺激するため、炎症モデルの実験でよく使われます。"],["TLR4",["TLR4"],"細菌由来のLPSなどを認識する自然免疫の受容体。刺激を受けると細胞内のシグナル伝達が起こります。"],["サイトカイン",["サイトカイン"],"免疫細胞などが産生する情報伝達タンパク質。炎症、細胞の活性化、増殖や分化などを調節します。"],["IFN-γ",["IFN-γ","IFNγ","IFNG","IFN-gamma","インターフェロンγ"],"主にT細胞やNK細胞が産生するサイトカイン。マクロファージの抗菌応答などを促します。"],["M1型",["M1型","M1"],"実験上、炎症性の活性化状態を表す分類の一つ。LPSやIFN-γで誘導されますが、生体内のマクロファージを一律に二分類できるわけではありません。"],["M2型",["M2型","M2"],"実験上、IL-4などで誘導されるマクロファージの活性化状態の一つ。組織修復などとの関係で扱われますが、実際の状態は多様です。"],["活性化",["活性化"],"刺激を受けた細胞が遺伝子発現や代謝などを変化させ、特定の機能を発揮できる状態になることです。"],["分極",["分極"],"刺激に応じてマクロファージなどが異なる機能的状態を示すことです。M1・M2は代表的な実験上の分類です。"],["一酸化窒素（NO）",["一酸化窒素","NO"],"窒素と酸素からなる小さな分子。免疫細胞が産生し、抗菌作用や細胞内の酵素活性の調節に関与します。"],["iNOS / NOS2",["誘導型NO合成酵素","iNOS","NOS2"],"炎症性刺激などで発現が増えるNO合成酵素（iNOS）と、その遺伝子名（NOS2）。アルギニンからNOとシトルリンを生成します。"],["T細胞",["T細胞"],"獲得免疫を担うリンパ球。免疫反応を調節したり、感染細胞などを排除したりする働きを持ちます。"],["B細胞",["B細胞"],"獲得免疫を担うリンパ球。活性化して形質細胞になると抗体を産生します。"],["ミトコンドリア",["ミトコンドリア"],"エネルギー産生や代謝の調節に重要な細胞内小器官。TCA回路や呼吸鎖の反応が行われます。"],["解糖系",["解糖系"],"グルコースをピルビン酸まで分解し、ATPやNADHを得る細胞質の代謝経路です。"],["TCA回路",["TCA回路"],"主にミトコンドリアでアセチルCoA由来の炭素を酸化し、呼吸鎖に電子を供給する還元型補酵素などを作る経路です。"],["酸化的リン酸化",["酸化的リン酸化","OXPHOS"],"呼吸鎖が作るプロトン勾配を利用し、ATP合成酵素がATPを作る仕組みです。"],["ATP",["ATP"],"細胞がエネルギーを受け渡すために使う分子。合成反応や物質輸送などを支えます。"],["PDH",["ピルビン酸脱水素酵素複合体","PDH"],"ピルビン酸からアセチルCoAを作る酵素複合体。解糖系とTCA回路をつなぎます。"],["ACO2",["ACO2","アコニターゼ"],"ミトコンドリアのアコニターゼ。TCA回路でクエン酸をcis-アコニット酸を経由してイソクエン酸に変換します。"],["補充反応",["アナプレロシス","補充反応","補充経路"],"代謝経路から失われた中間体を補う反応。例えばグルタミン由来の炭素をTCA回路に入れる反応があります。"],["フラックス",["フラックス"],"単位時間当たりに代謝反応を通過する物質量、すなわち反応の流れの速さ。代謝物の濃度とは異なります。"],["安定同位体トレーシング",["安定同位体トレーシング","同位体トレーシング","¹³C標識"],"¹³Cなどを含む基質を与え、標識がどの代謝物に移るかを測る実験手法。炭素の由来や代謝経路の利用を調べます。"],["酵素活性",["酵素活性"],"酵素が基質から生成物を作る能力。一定の測定条件のもとで反応速度などを評価します。"],["イタコン酸",["イタコン酸"],"ACOD1がcis-アコニット酸から作る代謝物。炎症に伴うマクロファージ代謝の変化や免疫応答の調節との関連が研究されています。"]];
 const termLookup=new Map(glossary.flatMap(([label,aliases,def])=>aliases.map(a=>[a,[label,def]])));
-const termPattern=new RegExp([...termLookup.keys()].sort((a,b)=>b.length-a.length).map(a=>{const escaped=a.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\function render(){renderMap();renderStudy();renderDetail();renderPaper();renderPractice();renderPrint()}');return /^[A-Za-z]/.test(a)?'(?<![A-Za-z0-9])'+escaped+'(?![A-Za-z0-9])':escaped}).join('|'),'g');
+const termPattern=new RegExp([...termLookup.keys()].sort((a,b)=>b.length-a.length).map(a=>{const escaped=a.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&');return /^[A-Za-z]/.test(a)?'(?<![A-Za-z0-9])'+escaped+'(?![A-Za-z0-9])':escaped}).join('|'),'g');
 let glossActive=null;
 function hideGloss(){const tooltip=get('gloss-tooltip');if(glossActive){glossActive.removeAttribute('aria-describedby');glossActive=null}tooltip.hidden=true}
 function showGloss(button,label,definition){
@@ -230,17 +230,129 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.gloss-trigger
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideGloss()});
 window.addEventListener('resize',hideGloss);window.addEventListener('scroll',hideGloss,{passive:true});
 
-function render(){renderMap();renderStudy();renderDetail();renderPaper();enhanceGlossary();renderPractice();renderPrint()}
+
+let similarThreshold=1.5,similarMin=3,similarSort='agree',similarRequest=0;
+const similarCache=new Map();
+function idmetStats(pairs,minCount){
+  const counts=[0,0,0,0];
+  for(const p of pairs)counts[(p.a>0?0:2)+(p.b>0?0:1)]++;
+  const [a,b,c,d]=counts,n=pairs.length,agree=a+d;
+  const margins=(a+b)*(c+d)*(a+c)*(b+d);
+  const adjusted=counts.includes(0)?counts.map(x=>x+0.5):counts;
+  const odds=n>=minCount?Math.log2(adjusted[0]*adjusted[3]/(adjusted[1]*adjusted[2])):null;
+  // Two-sided Fisher exact test for a sparse 2-by-2 table.
+  let pval=null;
+  if(odds!==null&&margins>0){
+    const fact=[0];for(let i=1;i<=n;i++)fact.push(fact[i-1]+Math.log(i));
+    const choose=(n,k)=>fact[n]-fact[k]-fact[n-k];
+    const row=a+b,col=a+c;
+    const logprob=k=>choose(col,k)+choose(n-col,row-k)-choose(n,row);
+    const observed=logprob(a);let sum=0;
+    for(let k=Math.max(0,row-(n-col));k<=Math.min(row,col);k++){const lp=logprob(k);if(lp<=observed+1e-10)sum+=Math.exp(lp)}
+    pval=Math.min(1,sum);
+  }
+  return {counts,n,agree,opposite:b+c,rate:n?agree/n:null,odds,pval,pairs};
+}
+function compareLocal(query,target,threshold,minCount){
+  const cutoff=Math.log2(threshold);
+  const pairs=nodes.filter(n=>Number.isFinite(query.data[n.id])&&Number.isFinite(target.data[n.id])&&Math.abs(query.data[n.id])>=cutoff&&Math.abs(target.data[n.id])>=cutoff).map(n=>({name:n.name,a:query.data[n.id],b:target.data[n.id]}));
+  return {id:target.id,accession:target.accession,condition:target.condition,cell:target.cell,url:target.url,local:true,...idmetStats(pairs,minCount)};
+}
+function similarSign(v){return v==null?'—':(v>=0?'+':'')+v.toFixed(2)}
+function similarRank(rows){return [...rows].sort((a,b)=>{
+  let d;if(similarSort==='agree')d=(b.n>=similarMin?b.agree:-1)-(a.n>=similarMin?a.agree:-1);else if(similarSort==='rate')d=(b.n>=similarMin?(b.rate??-1):-1)-(a.n>=similarMin?(a.rate??-1):-1);else d=(b.odds??-Infinity)-(a.odds??-Infinity);
+  return (Number.isNaN(d)?0:d)||b.agree-a.agree||b.n-a.n;
+})}
+function similarTable(rows){
+  if(!rows.length)return '<p class="similar-note">条件に合う候補がありません。</p>';
+  const ranked=similarRank(rows);
+  return '<div class="similar-table-wrap"><table class="similar-table"><thead><tr><th>研究・比較条件</th><th>共通変動数</th><th>同方向</th><th>逆方向</th><th>同方向率</th><th>log₂ OR</th><th>Fisher p</th></tr></thead><tbody>'+ranked.map(r=>{
+    const link=r.local?'<button type="button" class="detail-link" data-sim-study="'+esc(r.id)+'">'+esc(r.accession)+'</button>':esc(r.accession);
+    const external=r.url&&/^https?:\/\//i.test(r.url)?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">元データ</a>':'';
+    const odds=r.odds==null?'—':similarSign(r.odds)+(r.pval==null?' *':''),cls=r.odds==null?'':r.odds>0?'sim-positive':r.odds<0?'sim-negative':'';
+    return '<tr><td>'+link+external+'<div class="similar-note">'+esc(r.condition)+'</div><details class="similar-details"><summary>共通代謝物・2×2表</summary><div>増加–増加 '+r.counts[0]+' ／ 増加–減少 '+r.counts[1]+'<br>減少–増加 '+r.counts[2]+' ／ 減少–減少 '+r.counts[3]+'</div><table class="sim-mini"><thead><tr><th>代謝物</th><th>選択中</th><th>比較先</th></tr></thead><tbody>'+r.pairs.map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+similarSign(p.a)+'</td><td>'+similarSign(p.b)+'</td></tr>').join('')+'</tbody></table></details></td><td>'+r.n+'</td><td>'+r.agree+'</td><td>'+r.opposite+'</td><td>'+(r.rate==null?'—':Math.round(r.rate*100)+'%')+'</td><td class="'+cls+'">'+odds+'</td><td>'+(r.pval==null?'—':r.pval.toPrecision(3))+'</td></tr>';
+  }).join('')+'</tbody></table></div>';
+}
+function similarLinks(){
+  get('similar-detail').querySelectorAll('[data-sim-study]').forEach(b=>b.onclick=()=>{
+    const target=studies.find(s=>s.id===b.dataset.simStudy);
+    if(target){get('cell').value=target.cell;setStudyOptions();get('study').value=target.id;study=target;render();showView('map',true);}
+  });
+}
+function renderSimilar(){
+  similarRequest++;
+  const rows=studies.filter(t=>t.id!==study.id&&t.accession!==study.accession).map(t=>compareLocal(study,t,similarThreshold,similarMin));
+  const changed=Object.values(study.data).filter(v=>Number.isFinite(v)&&Math.abs(v)>=Math.log2(similarThreshold)).length;
+  get('similar-detail').innerHTML='<h3>類似研究の検索（iDMETの考え方）</h3><p>基準：<strong>'+esc(study.title)+'</strong> ／ '+esc(study.condition)+'</p><p>両方の比較で変動した代謝物について増加・減少の方向を照合し、同方向の変動が偏っているかを調べます。</p><div class="similar-controls"><label>変動の閾値（fold change）<select id="similar-fc"><option value="1.2">1.2倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select></label><label>ORを計算する最小共通数<select id="similar-min"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label><label>並び順<select id="similar-sort"><option value="agree">同方向数（降順）</option><option value="or">log₂ OR（降順）</option><option value="rate">同方向率（降順）</option></select></label></div><h4>カタログ内の研究（中心代謝マップ）</h4><p class="similar-note">基準の変動代謝物数：'+changed+'。マップに対応する代謝物のみ比較。基準と同じ研究は除外しています。* は増減の一方しか観測されない場合の参考ORです。</p>'+similarTable(rows)+'<h4>Explorer全体の類似候補</h4><p>基準の中心代謝変動を使い、既存データベースから候補を検索します。</p><button type="button" class="similar-button" id="similar-search">Explorerの研究を検索</button><div id="similar-remote" aria-live="polite"></div><details class="similar-details"><summary>計算方法・原著</summary><p>iDMETの2×2表に従い、共通する増加・減少代謝物の数を集計し、log₂オッズ比（OR）を計算します。ゼロセルがあれば全セルに0.5を加えます。共通数が少ない場合はORとp値を表示しません。いずれかの比較に増減の一方しかない場合、補正ORは参考値（*）として表示し、p値は表示しません。p値には少数のデータに対応するため、原著のカイ二乗検定の代わりに両側Fisher正確検定を用いています（未補正・探索的）。プラスは同方向の関連、マイナスは逆方向の関連を示します。代謝物の量の変動は代謝フラックスを直接示しません。</p><p><a href="https://doi.org/10.1186/s12859-022-05068-0" target="_blank" rel="noopener">Matsuta et al. (2022), iDMET, BMC Bioinformatics</a></p></details>';
+  get('similar-fc').value=String(similarThreshold);get('similar-min').value=String(similarMin);get('similar-sort').value=similarSort;
+  get('similar-fc').onchange=e=>{similarThreshold=Number(e.target.value);renderSimilar()};
+  get('similar-min').onchange=e=>{similarMin=Number(e.target.value);renderSimilar()};
+  get('similar-sort').onchange=e=>{similarSort=e.target.value;renderSimilar()};
+  get('similar-search').onclick=searchSimilar;
+  const cache=similarCache.get(study.id+'|'+similarThreshold);
+  if(cache)displayRemote(cache,study,similarThreshold,similarMin);
+  similarLinks();
+}
+function displayRemote(payload,query,threshold,minCount){
+  const cutoff=Math.log2(threshold);
+  const qMap=new Map(Object.entries(query.features).filter(([id,f])=>Number.isFinite(query.data[id])&&Math.abs(query.data[id])>=cutoff&&f.reported).map(([id,f])=>[f.reported,{name:byId[id].name,fc:query.data[id]}]));
+  const rows=[];
+  for(const row of payload.findings||[]){
+    if(String(row.contrast_id)===query.id||row.study_id===query.accession)continue;
+    const used=new Set(),pairs=[];
+    for(const hit of row.feature_changes||[]){
+      const q=qMap.get(hit.query_feature),v=hit.log2_ratio;
+      if(!q||hit.match_type!=='exact'||used.has(hit.reported_feature)||!Number.isFinite(v)||Math.abs(v)<cutoff)continue;
+      used.add(hit.reported_feature);pairs.push({name:q.name,a:q.fc,b:v});
+    }
+    if(pairs.length<minCount)continue;
+    rows.push({id:String(row.contrast_id),accession:row.study_id,condition:row.comparison_group+' vs '+row.control_group,url:row.study_url,...idmetStats(pairs,minCount)});
+  }
+  const ranked=similarRank(rows);
+  get('similar-remote').innerHTML='<p class="similar-note">API候補 '+(payload.returned??payload.findings?.length??0)+'／'+(payload.total_contrasts??'不明')+' 比較。正規化名の完全一致のみで'+rows.length+'比較（共通数'+minCount+'以上、同一研究を除外）。上位'+Math.min(30,rows.length)+'件を表示。API候補上限500件のため、全研究の完全順位ではありません。'+(payload.omitted?' 区切り文字を含む名前 '+payload.omitted+' 件は検索対象外。':'')+'APIはp値を算出できた変動を対象とします。名寄せされた代謝物の同一性は原著で確認してください。</p>'+similarTable(ranked.slice(0,30));
+}
+async function searchSimilar(){
+  const query=study,threshold=similarThreshold,cacheKey=query.id+'|'+threshold;
+  if(similarCache.has(cacheKey)){displayRemote(similarCache.get(cacheKey),query,threshold,similarMin);return}
+  const token=++similarRequest;
+  const button=get('similar-search');button.disabled=true;
+  get('similar-remote').innerHTML='<p>検索中…</p>';
+  const cutoff=Math.log2(threshold);
+  const features=[...new Set(Object.entries(query.features).filter(([id,f])=>Number.isFinite(query.data[id])&&Math.abs(query.data[id])>=cutoff&&f.reported).map(([id,f])=>f.reported))];
+  if(!features.length){get('similar-remote').textContent='この条件で変動した対応代謝物がありません。';button.disabled=false;return}
+  // The API separates features by commas; protect names containing comma by omitting these ambiguous search keys.
+  const valid=features.filter(f=>!/[,\n;]/.test(f));
+  if(valid.length!==features.length){get('similar-remote').innerHTML='<p>一部の名前はAPIの区切り文字を含むため検索対象外です。検索中…</p>'}
+  if(!valid.length){get('similar-remote').textContent='検索できる代謝物名がありません。';button.disabled=false;return}
+  try{
+    const params=new URLSearchParams({features:valid.join(','),min_fold_change:String(threshold),max_p_value:'1',max_fdr_bh:'1',require_all:'false',limit:'500'});
+    const base=query.api.split('/api/')[0];
+    const response=await fetch(base+'/api/search/metabolites?'+params);
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const payload=await response.json();
+    if(!Array.isArray(payload.findings))throw Error('応答形式が異なります');
+    payload.omitted=features.length-valid.length;
+    similarCache.set(cacheKey,payload);
+    if(token===similarRequest&&study.id===query.id){
+      displayRemote(payload,query,threshold,similarMin);
+
+    }
+  }catch(e){if(token===similarRequest)get('similar-remote').textContent='Explorerから結果を取得できませんでした。時間を置いて再試行してください。';}
+  finally{if(token===similarRequest)button.disabled=false}
+}
+
+function render(){renderMap();renderStudy();renderDetail();renderPaper();enhanceGlossary();renderPractice();renderPrint();renderSimilar()}
 function setZoom(z){zoom=Math.max(1,Math.min(2,z));svg.style.width=(zoom*100)+'%';get('reset').textContent=Math.round(zoom*100)+'%';get('minus').disabled=zoom===1;get('plus').disabled=zoom===2}
 get('plus').onclick=()=>setZoom(zoom+.25);get('minus').onclick=()=>setZoom(zoom-.25);get('reset').onclick=()=>{setZoom(1);get('map-scroll').scrollTo(0,0)};
-const views=['map','paper','practice','print'];
-const viewDescriptions={map:'研究条件を選択して代謝物の変動を表示します。代謝物をクリックすると詳細が確認できます。',paper:'選択した研究の生物学的背景と、中心代謝に関する原著論文の解釈を学びます。',practice:'選択した研究のデータをダウンロードし、Rや生成AIによる解析を実習します。',print:'選択した研究のマップと生物学的解説を、A4横向きの学習シートとして印刷します。'};
+const views=['map','paper','practice','similar','print'];
+const viewDescriptions={map:'研究条件を選択して代謝物の変動を表示します。代謝物をクリックすると詳細が確認できます。',paper:'選択した研究の生物学的背景と、中心代謝に関する原著論文の解釈を学びます。',practice:'選択した研究のデータをダウンロードし、Rや生成AIによる解析を実習します。',similar:'選択した研究と代謝物の変動方向が似た研究を探します。',print:'選択した研究のマップと生物学的解説を、A4横向きの学習シートとして印刷します。'};
 function showView(name,focusTab=false){
   if(!views.includes(name))return;
   hideGloss();
   views.forEach(v=>{const active=v===name;const b=get('tab-'+v);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;get('view-'+v).hidden=!active;});
   document.querySelectorAll('.map-only').forEach(el=>el.hidden=name!=='map');
   document.body.classList.toggle('print-mode',name==='print');
+  document.body.classList.toggle('similar-mode',name==='similar');
   get('view-description').textContent=viewDescriptions[name];
   if(focusTab){get('tab-'+name).focus();get('tab-'+name).scrollIntoView({block:'nearest',inline:'nearest'});}
 }
