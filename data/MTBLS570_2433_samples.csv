@@ -1,0 +1,23 @@
+﻿study_id,analysis_id,sample_id,class,auto_control_candidate,auto_time_zero_candidate,study_treatment_summary,study_has_explicit_time_zero,study_has_control,source_file
+MTBLS570,MTBLS570_01,pool_10,Dataset: Dataset 2 | Inflammation: Pooled Extracts,False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,pool_11,Dataset: Dataset 2 | Inflammation: Pooled Extracts,False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,BLANK,Dataset: Dataset 2 | Inflammation: Matrix Blank,False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,LPS_4,Dataset: Dataset 2 | Inflammation: M1 (activated),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,LPS_1,Dataset: Dataset 2 | Inflammation: M1 (activated),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,LPS_2,Dataset: Dataset 2 | Inflammation: M1 (activated),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,LPS_3,Dataset: Dataset 2 | Inflammation: M1 (activated),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,M0_4,Dataset: Dataset 2 | Inflammation: M0,False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,M0_2,Dataset: Dataset 2 | Inflammation: M0,False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,M0_3,Dataset: Dataset 2 | Inflammation: M0,False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,M0_1,Dataset: Dataset 2 | Inflammation: M0,False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,IFN_2,Dataset: Dataset 2 | Inflammation: M1 (primed),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,IFN_LPS_2,Dataset: Dataset 2 | Inflammation: M1 (primed and activated),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,IFN_3,Dataset: Dataset 2 | Inflammation: M1 (primed),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,IFN_LPS_3,Dataset: Dataset 2 | Inflammation: M1 (primed and activated),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,IFN_4,Dataset: Dataset 2 | Inflammation: M1 (primed),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,IFN_LPS_4,Dataset: Dataset 2 | Inflammation: M1 (primed and activated),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,IFN_1,Dataset: Dataset 2 | Inflammation: M1 (primed),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,IFN_LPS_1,Dataset: Dataset 2 | Inflammation: M1 (primed and activated),False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,pool_8,Dataset: Dataset 2 | Inflammation: Pooled Extracts,False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,pool_7,Dataset: Dataset 2 | Inflammation: Pooled Extracts,False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
+MTBLS570,MTBLS570_01,pool_9,Dataset: Dataset 2 | Inflammation: Pooled Extracts,False,False,M1/M2 polarizing immune stimuli,no_explicit_time_zero,unclear,matrices\MTBLS570\m_MTBLS570_data1_NEG_LCMS_v2_maf.tsv
