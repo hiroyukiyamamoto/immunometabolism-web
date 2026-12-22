@@ -1,0 +1,52 @@
+Immune Metabolism Catalog: 収録データの説明
+
+静的取得日: 2026-12-22 (JST)
+公開メタボロームデータの再解析サービスから一度だけ出力したCSVスナップショットです。サイトの表示・ダウンロード時に再解析サービスにはアクセスしません。元データの権利・利用条件は各リポジトリと原著の記載に従ってください。原著・アクセッションを引用してください。
+
+各比較に3ファイルを収録:
+- *_matrix.csv: 解析IDの全サンプル×代謝物の収録強度値。sample_id, class を含む。生の機器データとは異なります。
+- *_differential.csv: 指定の2群間比較の再解析結果（log2_fold_change, p_value, fdr_bh 等）。
+- *_samples.csv: 解析IDに対応するサンプル属性・群ラベル。
+
+検証: サンプル数・群ラベル・サンプルID、およびカタログ表示の対応代謝物のlog2FC・p値・q値を、丸め誤差の範囲内で照合しました。
+
+出典と比較条件:
+ST001283 (AN002127, contrast 180)
+  元データ: https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001283
+  関連資料: https://doi.org/10.1038/s41467-020-14433-7
+  対応: 関連原著（論文はプロジェクトPR000867を記載）
+  対照: Hours:24 | LPS (ng/mL):- (n=10)
+  比較: Hours:24 | LPS (ng/mL):100 (n=10)
+  ファイル: ST001283_180_matrix.csv, ST001283_180_differential.csv, ST001283_180_samples.csv
+
+MTBLS570 (MTBLS570_01, contrast 2433)
+  元データ: https://www.ebi.ac.uk/metabolights/MTBLS570
+  関連資料: https://doi.org/10.1371/journal.pone.0194126
+  対応: 原著のデータ公開欄とアクセッション一致
+  対照: Dataset: Dataset 2 | Inflammation: M0 (n=4)
+  比較: Dataset: Dataset 2 | Inflammation: M1 (primed and activated) (n=4)
+  ファイル: MTBLS570_2433_matrix.csv, MTBLS570_2433_differential.csv, MTBLS570_2433_samples.csv
+
+ST001835 (AN002977, contrast 665)
+  元データ: https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001835
+  関連資料: https://doi.org/10.1002/JLB.6A1120-744R
+  対応: 原著のデータ公開欄とアクセッション一致
+  対照: hours:72 | treatment:NT (n=3)
+  比較: hours:24 | treatment:LPS_IFNG (n=3)
+  ファイル: ST001835_665_matrix.csv, ST001835_665_differential.csv, ST001835_665_samples.csv
+
+MTBLS15973 (MTBLS15973_01, contrast 2132)
+  元データ: https://www.ebi.ac.uk/metabolights/MTBLS15973
+  関連資料: https://www.omicsdi.org/dataset/metabolights_dataset/MTBLS15973
+  対応: 論文未照合
+  対照: Group: UI (n=6)
+  比較: Group: CPXV24h (n=6)
+  ファイル: MTBLS15973_2132_matrix.csv, MTBLS15973_2132_differential.csv, MTBLS15973_2132_samples.csv
+
+ST002322 (AN003789, contrast 691)
+  元データ: https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002322
+  関連資料: https://doi.org/10.1038/s41590-022-01376-y
+  対応: 関連原著（実験条件・研究主題一致、アクセッション未照合）
+  対照: Genotype:SCAP KO | TREATMENT:Freshly isolated (No treatment) | TIME_POINT:0hr (n=4)
+  比較: Genotype:SCAP KO | TREATMENT:LPS | TIME_POINT:48hr (n=4)
+  ファイル: ST002322_691_matrix.csv, ST002322_691_differential.csv, ST002322_691_samples.csv
