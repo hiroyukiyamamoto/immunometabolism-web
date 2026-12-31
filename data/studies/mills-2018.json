@@ -1,0 +1,9 @@
+{
+  "id": "mills-2018",
+  "section": "Abstract／Extended Data Table 1",
+  "result": "KEAP1のシステイン修飾とNRF2活性化を検討し、イタコン酸および細胞透過性誘導体4-octyl itaconate（4-OI）の炎症応答への影響を示した。 4-OIと内因性イタコン酸は化学的・生理的に区別する。",
+  "interpretation": "代謝物によるタンパク質の化学修飾という別の制御層を加える。",
+  "caution": "誘導体4-OIによる効果は内因性イタコン酸と同一とは限らない（Swain 2020）。 個別試料データは未収録。",
+  "guideHtml": "<div class=\"study-guide\"><div class=\"guide-key\"><strong>読むポイント：</strong> イタコン酸の抗炎症作用にはSDH阻害以外の機構があるか？</div><section class=\"guide-section\"><h4>1. 実験条件・方法</h4><p>イタコン酸・4-OI／KEAP1–NRF2。代謝物測定、タンパク質システイン修飾MS、NRF2応答・誘導体処理。</p><p class=\"guide-note\">対照：対照マクロファージ ／比較：LPS・イタコン酸または4-OI（実験ごと）。論文全体は複数実験を含む。</p></section><section class=\"guide-section\"><h4>2. 原著が報告した結果</h4><p>KEAP1のシステイン修飾とNRF2活性化を検討し、イタコン酸および細胞透過性誘導体4-octyl itaconate（4-OI）の炎症応答への影響を示した。</p><div class=\"guide-table-wrap\"><table class=\"guide-table\"><thead><tr><th>代謝物</th><th>報告方向</th><th>報告値</th><th>局在</th><th>根拠と補足</th></tr></thead><tbody><tr><td>イタコン酸</td><td>作用関連（増減不明）</td><td>未収録</td><td>細胞内・誘導体処理</td><td>Abstract／Extended Data Table 1：KEAP1修飾・NRF2活性化に関係。4-OIの効果を内因性イタコン酸量の変化と同一視しない。</td></tr></tbody></table></div><p>4-OIと内因性イタコン酸は化学的・生理的に区別する。</p></section><section class=\"guide-section\"><h4>3. 生物学的な意味</h4><p>代謝物によるタンパク質の化学修飾という別の制御層を加える。</p></section><section class=\"guide-section\"><h4>4. 解釈と限界</h4><p>誘導体4-OIによる効果は内因性イタコン酸と同一とは限らない（Swain 2020）。</p><p>個別試料データ・統計量はこのカタログでは未収録。関連分子の記載は細胞内量の増減を意味しない。</p><p><a href=\"https://doi.org/10.1038/nature25986\" target=\"_blank\" rel=\"noopener\">原著（DOI）</a> ／ <a href=\"https://pubmed.ncbi.nlm.nih.gov/29590092/\" target=\"_blank\" rel=\"noopener\">PubMed</a></p><p class=\"guide-note\">生成AIによる学習用要約・未監修。引用・解析にあたっては原著を参照。</p></section></div>",
+  "printPoint": "イタコン酸の抗炎症作用にはSDH阻害以外の機構があるか？"
+}

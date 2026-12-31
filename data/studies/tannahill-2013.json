@@ -1,0 +1,9 @@
+{
+  "id": "tannahill-2013",
+  "section": "Results／Fig. 3と本文",
+  "result": "LPS刺激マクロファージの代謝物測定と代謝経路への介入を通じて、コハク酸の蓄積、HIF-1αの安定化、IL-1β発現の関係を示した。 本文では24 hのLPS刺激でコハク酸が約30倍に増えたと報告される。表示するlog₂FCはその報告倍率の対数であり、試料から再計算した統計量ではない。",
+  "interpretation": "TCA回路中間体を単なるエネルギー代謝の基質ではなく、免疫応答を制御する分子として捉える出発点。",
+  "caution": "コハク酸の濃度だけで酸化速度や他の炎症経路を推定できるわけではない。 個別試料データは未収録。",
+  "guideHtml": "<div class=\"study-guide\"><div class=\"guide-key\"><strong>読むポイント：</strong> LPSで誘導される解糖系とコハク酸の変化は炎症性サイトカインの発現につながるか。</div><section class=\"guide-section\"><h4>1. 実験条件・方法</h4><p>LPS 24 h vs 無刺激（BMDM）。LC-MS、ECAR・OCR、代謝阻害、HIF-1α・IL-1β測定。</p><p class=\"guide-note\">対照：無刺激マウス骨髄由来マクロファージ（BMDM） ／比較：LPS刺激 24 h。論文全体は複数実験を含む。</p></section><section class=\"guide-section\"><h4>2. 原著が報告した結果</h4><p>LPS刺激マクロファージの代謝物測定と代謝経路への介入を通じて、コハク酸の蓄積、HIF-1αの安定化、IL-1β発現の関係を示した。</p><div class=\"guide-table-wrap\"><table class=\"guide-table\"><thead><tr><th>代謝物</th><th>報告方向</th><th>報告値</th><th>局在</th><th>根拠と補足</th></tr></thead><tbody><tr><td>コハク酸</td><td>増加</td><td>約30倍 (log₂ 4.91)</td><td>細胞内</td><td>Results（LC-MSによる24 h刺激の記述、約30倍）：原著本文の報告倍率。個別試料・分散は未収録。</td></tr></tbody></table></div><p>本文では24 hのLPS刺激でコハク酸が約30倍に増えたと報告される。表示するlog₂FCはその報告倍率の対数であり、試料から再計算した統計量ではない。</p></section><section class=\"guide-section\"><h4>3. 生物学的な意味</h4><p>TCA回路中間体を単なるエネルギー代謝の基質ではなく、免疫応答を制御する分子として捉える出発点。</p></section><section class=\"guide-section\"><h4>4. 解釈と限界</h4><p>コハク酸の濃度だけで酸化速度や他の炎症経路を推定できるわけではない。</p><p>個別試料データ・統計量はこのカタログでは未収録。関連分子の記載は細胞内量の増減を意味しない。</p><p><a href=\"https://doi.org/10.1038/nature11986\" target=\"_blank\" rel=\"noopener\">原著（DOI）</a> ／ <a href=\"https://pubmed.ncbi.nlm.nih.gov/23535595/\" target=\"_blank\" rel=\"noopener\">PubMed</a></p><p class=\"guide-note\">生成AIによる学習用要約・未監修。引用・解析にあたっては原著を参照。</p></section></div>",
+  "printPoint": "LPS刺激後に蓄積する代謝物は炎症応答を制御するのか？"
+}

@@ -103,5 +103,181 @@
     "paperlink": "https://doi.org/10.1038/s41590-022-01376-y",
     "paperstatus": "関連原著（実験条件・研究主題一致、アクセッション未照合）",
     "detail": "studies/691.json"
+  },
+  {
+    "id": "tannahill-2013",
+    "cell": "マクロファージ",
+    "title": "Tannahill et al. 2013 · Nature（B）",
+    "condition": "LPS 24 h vs 無刺激（BMDM）",
+    "control": "無刺激マウス骨髄由来マクロファージ（BMDM）",
+    "comparison": "LPS刺激 24 h",
+    "n": [
+      null,
+      null
+    ],
+    "accession": "Tannahill et al. 2013",
+    "analysis": "原著文献",
+    "repository": "原著論文",
+    "url": "https://doi.org/10.1038/nature11986",
+    "paper": "Succinate is an inflammatory signal that induces IL-1β through HIF-1α",
+    "doi": "10.1038/nature11986",
+    "paperlink": "https://doi.org/10.1038/nature11986",
+    "paperstatus": "原著論文・本文の報告値（比較限定）",
+    "detail": "studies/tannahill-2013.json",
+    "evidenceLevel": "B"
+  },
+  {
+    "id": "michelucci-2013",
+    "cell": "マクロファージ",
+    "title": "Michelucci et al. 2013 · PNAS（B）",
+    "condition": "LPS刺激 vs 無刺激（RAW264.7）",
+    "control": "静止状態のRAW264.7マクロファージ",
+    "comparison": "LPS活性化RAW264.7マクロファージ",
+    "n": [
+      null,
+      null
+    ],
+    "accession": "Michelucci et al. 2013",
+    "analysis": "原著文献",
+    "repository": "原著論文",
+    "url": "https://doi.org/10.1073/pnas.1218599110",
+    "paper": "Immune-responsive gene 1 protein links metabolism to immunity by catalyzing itaconic acid production",
+    "doi": "10.1073/pnas.1218599110",
+    "paperlink": "https://doi.org/10.1073/pnas.1218599110",
+    "paperstatus": "原著論文・本文の報告値（比較限定）",
+    "detail": "studies/michelucci-2013.json",
+    "evidenceLevel": "B"
+  },
+  {
+    "id": "lampropoulou-2016",
+    "cell": "マクロファージ",
+    "title": "Lampropoulou et al. 2016 · Cell Metabolism（C）",
+    "condition": "LPS活性化・Irg1依存性（BMDM）",
+    "control": "無刺激またはIrg1欠損BMDM（実験ごと）",
+    "comparison": "LPS活性化WT BMDM（実験ごと）",
+    "n": [
+      null,
+      null
+    ],
+    "accession": "Lampropoulou et al. 2016",
+    "analysis": "原著文献",
+    "repository": "原著論文",
+    "url": "https://doi.org/10.1016/j.cmet.2016.06.004",
+    "paper": "Itaconate Links Inhibition of Succinate Dehydrogenase with Macrophage Metabolic Remodeling and Regulation of Inflammation",
+    "doi": "10.1016/j.cmet.2016.06.004",
+    "paperlink": "https://doi.org/10.1016/j.cmet.2016.06.004",
+    "paperstatus": "原著論文・定性的知見（数値未収録）",
+    "detail": "studies/lampropoulou-2016.json",
+    "evidenceLevel": "C"
+  },
+  {
+    "id": "littlewood-evans-2016",
+    "cell": "マクロファージ",
+    "title": "Littlewood-Evans et al. 2016 · Journal of Experimental Medicine（C）",
+    "condition": "炎症性マクロファージの細胞外コハク酸／関節炎",
+    "control": "各対照群",
+    "comparison": "炎症刺激、SUCNR1/GPR91関連実験",
+    "n": [
+      null,
+      null
+    ],
+    "accession": "Littlewood-Evans et al. 2016",
+    "analysis": "原著文献",
+    "repository": "原著論文",
+    "url": "https://doi.org/10.1084/jem.20160061",
+    "paper": "GPR91 senses extracellular succinate released from inflammatory macrophages and exacerbates rheumatoid arthritis",
+    "doi": "10.1084/jem.20160061",
+    "paperlink": "https://doi.org/10.1084/jem.20160061",
+    "paperstatus": "原著論文・定性的知見（数値未収録）",
+    "detail": "studies/littlewood-evans-2016.json",
+    "evidenceLevel": "C"
+  },
+  {
+    "id": "mills-2016",
+    "cell": "マクロファージ",
+    "title": "Mills et al. 2016 · Cell（C）",
+    "condition": "LPS刺激・SDH酸化（マクロファージ）",
+    "control": "無刺激または対照処理マクロファージ",
+    "comparison": "LPS刺激・SDH/電子伝達系介入",
+    "n": [
+      null,
+      null
+    ],
+    "accession": "Mills et al. 2016",
+    "analysis": "原著文献",
+    "repository": "原著論文",
+    "url": "https://doi.org/10.1016/j.cell.2016.08.064",
+    "paper": "Succinate Dehydrogenase Supports Metabolic Repurposing of Mitochondria to Drive Inflammatory Macrophages",
+    "doi": "10.1016/j.cell.2016.08.064",
+    "paperlink": "https://doi.org/10.1016/j.cell.2016.08.064",
+    "paperstatus": "原著論文・定性的知見（数値未収録）",
+    "detail": "studies/mills-2016.json",
+    "evidenceLevel": "C"
+  },
+  {
+    "id": "mills-2018",
+    "cell": "マクロファージ",
+    "title": "Mills et al. 2018 · Nature（C）",
+    "condition": "イタコン酸・4-OI／KEAP1–NRF2",
+    "control": "対照マクロファージ",
+    "comparison": "LPS・イタコン酸または4-OI（実験ごと）",
+    "n": [
+      null,
+      null
+    ],
+    "accession": "Mills et al. 2018",
+    "analysis": "原著文献",
+    "repository": "原著論文",
+    "url": "https://doi.org/10.1038/nature25986",
+    "paper": "Itaconate is an anti-inflammatory metabolite that activates Nrf2 via alkylation of KEAP1",
+    "doi": "10.1038/nature25986",
+    "paperlink": "https://doi.org/10.1038/nature25986",
+    "paperstatus": "原著論文・定性的知見（数値未収録）",
+    "detail": "studies/mills-2018.json",
+    "evidenceLevel": "C"
+  },
+  {
+    "id": "keiran-2019",
+    "cell": "マクロファージ",
+    "title": "Keiran et al. 2019 · Nature Immunology（C）",
+    "condition": "SUCNR1シグナル／肥満・脂肪組織",
+    "control": "対照受容体・対照組織（実験ごと）",
+    "comparison": "SUCNR1介入・骨髄系欠損・肥満条件",
+    "n": [
+      null,
+      null
+    ],
+    "accession": "Keiran et al. 2019",
+    "analysis": "原著文献",
+    "repository": "原著論文",
+    "url": "https://doi.org/10.1038/s41590-019-0372-7",
+    "paper": "SUCNR1 controls an anti-inflammatory program in macrophages to regulate the metabolic response to obesity",
+    "doi": "10.1038/s41590-019-0372-7",
+    "paperlink": "https://doi.org/10.1038/s41590-019-0372-7",
+    "paperstatus": "原著論文・定性的知見（数値未収録）",
+    "detail": "studies/keiran-2019.json",
+    "evidenceLevel": "C"
+  },
+  {
+    "id": "swain-2020",
+    "cell": "マクロファージ",
+    "title": "Swain et al. 2020 · Nature Metabolism（C）",
+    "condition": "Na-itaconate処理 vs 無処理（WT BMDM）",
+    "control": "無刺激・無処理WT BMDM",
+    "comparison": "10 mM sodium itaconate処理（3 h／12 h、別実験）",
+    "n": [
+      null,
+      null
+    ],
+    "accession": "Swain et al. 2020",
+    "analysis": "原著文献",
+    "repository": "原著論文",
+    "url": "https://doi.org/10.1038/s42255-020-0210-0",
+    "paper": "Comparative evaluation of itaconate and its derivatives reveals divergent inflammasome and type I interferon regulation in macrophages",
+    "doi": "10.1038/s42255-020-0210-0",
+    "paperlink": "https://doi.org/10.1038/s42255-020-0210-0",
+    "paperstatus": "原著論文・定性的知見（数値未収録）",
+    "detail": "studies/swain-2020.json",
+    "evidenceLevel": "C"
   }
 ]

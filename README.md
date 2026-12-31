@@ -4,7 +4,6 @@
 
 [https://hiroyukiyamamoto.github.io/immunometabolism-web/](https://hiroyukiyamamoto.github.io/immunometabolism-web/)
 
-## Research lineage
+## Catalog
 
-- [コハク酸・イタコン酸と炎症制御（Succinate and itaconate in inflammatory regulation）](https://hiroyukiyamamoto.github.io/immunometabolism-web/succinate-itaconate.html): Selected primary studies (2013–2020), mechanisms, changes in hypotheses, and research questions.
-- [Structured literature data](data/research-lineage/succinate-itaconate.json)
+Five reanalyzed public metabolomics comparisons (A) and eight primary articles on succinate and itaconate (B/C) are integrated in the same study selector. B: reported numerical values; C: qualitative findings. B/C are excluded from sample-level statistics and quantitative similarity analysis.

@@ -1,0 +1,9 @@
+{
+  "id": "mills-2016",
+  "section": "Abstract／Results",
+  "result": "SDHを介したコハク酸酸化とミトコンドリア膜電位がROS産生を促し、炎症性遺伝子発現につながることを、代謝・呼吸測定と阻害実験などで示した。 SDHの酸化活性が高まることと濃度の上昇は別々の観察である。",
+  "interpretation": "蓄積量だけでは不十分で、酸化速度や電子伝達系の状態まで考える必要がある。LampropoulouらのSDH阻害の結果と機構的につながる。",
+  "caution": "総コハク酸濃度からミトコンドリアROSやSDHフラックスを直接決定することはできない。 個別試料データは未収録。",
+  "guideHtml": "<div class=\"study-guide\"><div class=\"guide-key\"><strong>読むポイント：</strong> コハク酸の蓄積だけでなく、ミトコンドリアでの酸化が炎症を駆動するのか？</div><section class=\"guide-section\"><h4>1. 実験条件・方法</h4><p>LPS刺激・SDH酸化（マクロファージ）。代謝・呼吸測定、SDH阻害、ミトコンドリアROS、RNA-seq。</p><p class=\"guide-note\">対照：無刺激または対照処理マクロファージ ／比較：LPS刺激・SDH/電子伝達系介入。論文全体は複数実験を含む。</p></section><section class=\"guide-section\"><h4>2. 原著が報告した結果</h4><p>SDHを介したコハク酸酸化とミトコンドリア膜電位がROS産生を促し、炎症性遺伝子発現につながることを、代謝・呼吸測定と阻害実験などで示した。</p><div class=\"guide-table-wrap\"><table class=\"guide-table\"><thead><tr><th>代謝物</th><th>報告方向</th><th>報告値</th><th>局在</th><th>根拠と補足</th></tr></thead><tbody><tr><td>コハク酸</td><td>増加</td><td>未収録</td><td>細胞内</td><td>Abstract／Results（LPSによるコハク酸蓄積）：LPSで増加。酸化・膜電位・ROSについては別の機序実験。</td></tr></tbody></table></div><p>SDHの酸化活性が高まることと濃度の上昇は別々の観察である。</p></section><section class=\"guide-section\"><h4>3. 生物学的な意味</h4><p>蓄積量だけでは不十分で、酸化速度や電子伝達系の状態まで考える必要がある。LampropoulouらのSDH阻害の結果と機構的につながる。</p></section><section class=\"guide-section\"><h4>4. 解釈と限界</h4><p>総コハク酸濃度からミトコンドリアROSやSDHフラックスを直接決定することはできない。</p><p>個別試料データ・統計量はこのカタログでは未収録。関連分子の記載は細胞内量の増減を意味しない。</p><p><a href=\"https://doi.org/10.1016/j.cell.2016.08.064\" target=\"_blank\" rel=\"noopener\">原著（DOI）</a> ／ <a href=\"https://pubmed.ncbi.nlm.nih.gov/27667687/\" target=\"_blank\" rel=\"noopener\">PubMed</a></p><p class=\"guide-note\">生成AIによる学習用要約・未監修。引用・解析にあたっては原著を参照。</p></section></div>",
+  "printPoint": "コハク酸の蓄積だけでなく、ミトコンドリアでの酸化が炎症を駆動するのか？"
+}

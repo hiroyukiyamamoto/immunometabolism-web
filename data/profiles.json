@@ -620,5 +620,115 @@
       "cit": 0.230968,
       "acon": -0.114139
     }
+  },
+  "tannahill-2013": {
+    "data": {},
+    "features": {},
+    "observations": {
+      "suc": {
+        "direction": "up",
+        "fold": 30,
+        "location": "細胞内",
+        "source": "Results（LC-MSによる24 h刺激の記述、約30倍）",
+        "note": "原著本文の報告倍率。個別試料・分散は未収録。"
+      }
+    }
+  },
+  "michelucci-2013": {
+    "data": {},
+    "features": {},
+    "observations": {
+      "ita": {
+        "direction": "up",
+        "fold": 11.5,
+        "location": "細胞内",
+        "source": "Results and Discussion／IRG1 Function（本文の11.5倍）",
+        "note": "静止細胞の量はLPS活性化細胞の1/11.5と報告。"
+      }
+    }
+  },
+  "lampropoulou-2016": {
+    "data": {},
+    "features": {},
+    "observations": {
+      "ita": {
+        "direction": "up",
+        "location": "細胞内",
+        "source": "Results: Endogenous Itaconate Regulates Metabolic Remodeling, Succinate Levels, and Mitochondrial Respiration",
+        "note": "活性化WTで内因性イタコン酸が産生される。"
+      },
+      "suc": {
+        "direction": "up",
+        "location": "細胞内",
+        "source": "同Results（LPS活性化WT BMDM）",
+        "note": "活性化条件で蓄積。SDH阻害に関連する。"
+      }
+    }
+  },
+  "littlewood-evans-2016": {
+    "data": {},
+    "features": {},
+    "observations": {
+      "suc": {
+        "direction": "related",
+        "location": "細胞外",
+        "source": "Abstract／Results（マクロファージからの放出とGPR91）",
+        "note": "細胞外コハク酸の放出と受容体作用。細胞内の増減として着色しない。"
+      }
+    }
+  },
+  "mills-2016": {
+    "data": {},
+    "features": {},
+    "observations": {
+      "suc": {
+        "direction": "up",
+        "location": "細胞内",
+        "source": "Abstract／Results（LPSによるコハク酸蓄積）",
+        "note": "LPSで増加。酸化・膜電位・ROSについては別の機序実験。"
+      }
+    }
+  },
+  "mills-2018": {
+    "data": {},
+    "features": {},
+    "observations": {
+      "ita": {
+        "direction": "related",
+        "location": "細胞内・誘導体処理",
+        "source": "Abstract／Extended Data Table 1",
+        "note": "KEAP1修飾・NRF2活性化に関係。4-OIの効果を内因性イタコン酸量の変化と同一視しない。"
+      }
+    }
+  },
+  "keiran-2019": {
+    "data": {},
+    "features": {},
+    "observations": {
+      "suc": {
+        "direction": "related",
+        "location": "細胞外受容体",
+        "source": "Abstract／Results",
+        "note": "SUCNR1活性と抗炎症性応答の関係。細胞内コハク酸の増減を示す情報ではない。"
+      }
+    }
+  },
+  "swain-2020": {
+    "data": {},
+    "features": {},
+    "observations": {
+      "ita": {
+        "direction": "up",
+        "location": "細胞内",
+        "source": "Extended Data Fig. 4e,f",
+        "note": "Na-itaconate処理後に細胞内イタコン酸を測定。"
+      },
+      "suc": {
+        "direction": "up",
+        "location": "細胞内",
+        "source": "Extended Data Fig. 4e,f",
+        "note": "Na-itaconateによるコハク酸蓄積。時間条件別の数値は未収録。"
+      }
+    }
   }
 }
