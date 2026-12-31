@@ -6,4 +6,4 @@
 
 ## Catalog
 
-Five reanalyzed public metabolomics comparisons (A) and eight primary articles on succinate and itaconate (B/C) are integrated in the same study selector. B: reported numerical values; C: qualitative findings. B/C are excluded from sample-level statistics and quantitative similarity analysis.
+The study selector contains five reanalyzed public metabolomics comparisons. In the paper / biological interpretation tab, each selected dataset is compared with eight reference articles on succinate and itaconate. Direction of change and within-comparison BH q values are displayed separately from reference mechanisms, experimental context, and limitations. Literature-only records are retained as references, not quantitative comparisons.

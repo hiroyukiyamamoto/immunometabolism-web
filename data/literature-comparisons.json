@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "scope": "既存の公開メタボローム比較とコハク酸・イタコン酸に関する原著知見との照合。測定値の整合は機序の検証を意味しない。",
+  "criteria": {
+    "qThreshold": 0.05,
+    "comparison": "群平均比 log₂FC の符号と比較内 BH q 値。原著に記された濃度方向が対象。統計的な研究間一致度ではない。"
+  },
+  "contexts": {
+    "180": {
+      "kind": "matched",
+      "label": "LPS 24 h：原著の炎症刺激と近い条件",
+      "note": "同一時間の無刺激対照との比較。Tannahill 2013のLPS 24 hと刺激・時間が近い。細胞調製や測定方法、刺激量等は同一とは限らない。"
+    },
+    "665": {
+      "kind": "confounded",
+      "label": "LPS＋IFNγ：対照・処理の時間点が異なる",
+      "note": "処理24 hと無刺激72 hの比較。刺激効果と時間効果が交絡し、原著との直接的な検証には使用できない。"
+    },
+    "691": {
+      "kind": "different_cell",
+      "label": "SCAP欠損B細胞：細胞種・遺伝背景が異なる",
+      "note": "同一KO内のLPS 48 h対新鮮分離0 h。マクロファージの知見を直接検証できず、SCAP欠損効果も単独では推定できない。"
+    },
+    "2132": {
+      "kind": "different_stimulus",
+      "label": "CPXV感染：刺激が異なる",
+      "note": "感染マクロファージでの代謝応答。LPSやM1分極の検証ではなく、共通する炎症性代謝応答の探索的参考とする。"
+    },
+    "2433": {
+      "kind": "related",
+      "label": "M1分極：関連する炎症性活性化条件",
+      "note": "Dataset 2のM1（primed and activated）対M0。LPS単独刺激と同一条件ではなく、刺激の主効果・相互作用は分離できない。"
+    }
+  },
+  "references": [
+    {
+      "id": "tannahill-2013",
+      "claim": "LPS刺激後にコハク酸が蓄積し、HIF-1αを介してIL-1β産生が誘導される。原著本文では24 hのコハク酸が約30倍に増加。",
+      "source": "Nature 2013・Results／Fig. 3",
+      "measure": [
+        "suc"
+      ],
+      "expected": [
+        "suc"
+      ],
+      "limit": "比較できるのはコハク酸量の増加方向のみ。HIF-1αの安定化・IL-1β産生・GABAシャントの寄与は別途測定・介入が必要。"
+    },
+    {
+      "id": "michelucci-2013",
+      "claim": "LPS活性化RAW264.7細胞でイタコン酸が増加。IRG1（ACOD1）によるcis-アコニット酸からの産生を実証した。原著本文の静止細胞との量比は11.5倍。",
+      "source": "PNAS 2013・IRG1 Function／Fig. 1",
+      "measure": [
+        "ita"
+      ],
+      "expected": [
+        "ita"
+      ],
+      "limit": "イタコン酸量の上昇は比較できるが、RAW264.7と骨髄由来細胞等の差、刺激時間があるため倍率は直接比較しない。ACOD1の活性・因果性は検証できない。"
+    },
+    {
+      "id": "lampropoulou-2016",
+      "claim": "炎症性マクロファージでは内因性イタコン酸とコハク酸が蓄積し、イタコン酸がSDHを阻害してコハク酸酸化と炎症応答を調節する。",
+      "source": "Cell Metabolism 2016・Endogenous Itaconate Regulates Metabolic Remodeling...",
+      "measure": [
+        "ita",
+        "suc",
+        "fum"
+      ],
+      "expected": [
+        "ita",
+        "suc"
+      ],
+      "limit": "イタコン酸・コハク酸の同時上昇は関連する濃度パターン。フマル酸は参考値で増減を一意に予測しない。SDH阻害・酸化フラックス・炎症抑制の証拠にはならない。"
+    },
+    {
+      "id": "littlewood-evans-2016",
+      "claim": "炎症性マクロファージから放出された細胞外コハク酸がGPR91（SUCNR1）を介して関節炎の炎症応答を増幅する。",
+      "source": "J Exp Med 2016・Abstract／Results",
+      "measure": [
+        "suc"
+      ],
+      "expected": [],
+      "limit": "本カタログの細胞代謝物量は細胞外への放出、受容体活性、関節炎の応答を直接示さない。培養上清の定量・受容体介入が必要。"
+    },
+    {
+      "id": "mills-2016",
+      "claim": "LPS刺激でコハク酸が増加し、SDHによるコハク酸酸化とミトコンドリア膜電位がROS産生・炎症性応答に関与する。",
+      "source": "Cell 2016・Abstract／Results",
+      "measure": [
+        "suc",
+        "fum"
+      ],
+      "expected": [
+        "suc"
+      ],
+      "limit": "コハク酸の量の増加方向だけを照合。フマル酸は参考。SDH酸化速度・膜電位・ROSはプールサイズから判定できない。"
+    },
+    {
+      "id": "mills-2018",
+      "claim": "イタコン酸はKEAP1のシステイン修飾を介しNRF2を活性化する。4-OIによる作用も検討した。",
+      "source": "Nature 2018・Abstract／Results",
+      "measure": [
+        "ita"
+      ],
+      "expected": [],
+      "limit": "イタコン酸量は機序と関連する参考値。KEAP1修飾、NRF2活性、4-OI処理効果や抗炎症応答の直接的な証拠ではない。"
+    },
+    {
+      "id": "keiran-2019",
+      "claim": "肥満・脂肪組織の文脈でSUCNR1シグナルはマクロファージの抗炎症性応答に関与する。",
+      "source": "Nature Immunology 2019・Abstract／Results",
+      "measure": [
+        "suc"
+      ],
+      "expected": [],
+      "limit": "細胞内代謝物量から細胞外コハク酸受容体の作用方向は推定できない。組織・肥満条件・受容体操作・炎症指標を揃えた検証が必要。"
+    },
+    {
+      "id": "swain-2020",
+      "claim": "非修飾イタコン酸の添加は細胞内イタコン酸とコハク酸の蓄積を引き起こす。イタコン酸と化学誘導体は異なる免疫作用を示す。",
+      "source": "Nature Metabolism 2020・Fig. 1／Extended Data Fig. 4",
+      "measure": [
+        "ita",
+        "suc"
+      ],
+      "expected": [],
+      "limit": "今回の比較は外因性イタコン酸や誘導体の投与比較ではない。同時上昇が観測されても、添加効果や誘導体間の差を検証できない。"
+    }
+  ]
+}
