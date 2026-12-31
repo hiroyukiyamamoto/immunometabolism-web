@@ -1,3 +1,7 @@
+全96研究への拡張 (2026-12-31)
+元の Immune Cell Metabolomics Explorer の全データZIPから、96研究、138測定行列（8,037サンプル行）、2,554比較定義、327,442変動結果行を収録しました。80比較は元エクスポートに変動結果行がないためヘッダのみのCSVです。
+データの保存形式：bulk/<analysis_id>.json.gz は行列CSV・サンプル情報CSV・比較ID別の変動結果CSVを格納。行列の先頭2列は sample_id,class に統一。bulk-metadata.json.gz は全研究・比較メタデータ、bulk-source-metadata.json.gz は元ZIPのメタデータ9ファイルとREADMEを保存。catalog-all.json.gz / profiles-all.json.gz は画面用。初期の5比較は既存CSV・手動対応・原著解説を維持。新規比較は標準名・別名の完全一致による暫定対応、複数項目一致は除外し、個別論文照合は未実施。下記は初期5比較の説明です。
+
 Immune Metabolism Catalog: 収録データの説明
 
 静的取得日: 2026-12-22 (JST)
@@ -60,3 +64,4 @@ ST002322 (AN003789, contrast 691)
 - data/<accession>_<id>_matrix.csv, _differential.csv, _samples.csv: 実習用の静的データ。
 
 研究追加時は、既存のJSONを例に一覧・プロファイル・詳細と3つのCSVを追加し、id、サンプル群名、代謝物の対応、fold change・統計量を照合してください。通常はindex.htmlを編集する必要はありません。JSONとCSVはGitHub Pagesから配信される静的ファイルであり、Cloud RunやデータベースAPIへの依存はありません。
+
