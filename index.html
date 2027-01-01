@@ -116,15 +116,15 @@ header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-wid
 @media(max-width:760px){.frequency-chart{padding:12px 10px}.frequency-row,.frequency-axis{grid-template-columns:minmax(85px,36%) minmax(0,1fr) 46px;gap:6px}.frequency-name{font-size:11px}.frequency-track{height:19px}.frequency-value{font-size:12px}.frequency-value small{font-size:10px}.frequency-heading h4{font-size:16px}.frequency-legend{gap:8px}}
 </style></head>
 <body class="map-detail-mode">
-<header><div class="header-inner"><div class="brand"><div class="brand-icon"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l8 7 8-8M16 16l-7 8m7-8 8 9"/><circle cx="8" cy="9" r="3" fill="#e0efeb"/><circle cx="24" cy="8" r="3" fill="#e0efeb"/><circle cx="16" cy="16" r="3" fill="#e0efeb"/><circle cx="9" cy="24" r="3" fill="#e0efeb"/><circle cx="24" cy="25" r="3" fill="#e0efeb"/></svg></div><div><h1><a class="catalog-home" href="./" aria-label="Immune Metabolism Catalog トップページへ">Immune Metabolism Catalog</a></h1><p>免疫代謝の研究データを中心代謝マップで読み解く</p></div></div><div class="header-actions"><span class="demo" id="study-count">実データ</span><a class="header-about-link" href="analysis.html" target="_blank" rel="noopener" title="別タブで開く">データ解析例 ↗</a><a class="header-about-link" href="about.html" target="_blank" rel="noopener" title="別タブで開く">このサイトについて ↗</a></div></div></header>
+<header><div class="header-inner"><div class="brand"><div class="brand-icon"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l8 7 8-8M16 16l-7 8m7-8 8 9"/><circle cx="8" cy="9" r="3" fill="#e0efeb"/><circle cx="24" cy="8" r="3" fill="#e0efeb"/><circle cx="16" cy="16" r="3" fill="#e0efeb"/><circle cx="9" cy="24" r="3" fill="#e0efeb"/><circle cx="24" cy="25" r="3" fill="#e0efeb"/></svg></div><div><h1><a class="catalog-home" href="./" aria-label="Immune Metabolism Catalog トップページへ">Immune Metabolism Catalog</a></h1><p>免疫代謝の研究データを中心代謝マップで読み解く</p></div></div><div class="header-actions"><span class="demo" id="study-count">実データ</span><a class="header-about-link" href="statistics.html" target="_blank" rel="noopener" title="別タブで開く">統計情報 ↗</a><a class="header-about-link" href="analysis.html" target="_blank" rel="noopener" title="別タブで開く">データ解析例 ↗</a><a class="header-about-link" href="about.html" target="_blank" rel="noopener" title="別タブで開く">このサイトについて ↗</a></div></div></header>
 <main class="container catalog-loading" id="catalog-main" aria-busy="true"><div id="catalog-status" role="status" class="panel side-card">研究データを読み込んでいます…</div><div class="intro"><div><h2>Central metabolism</h2><p id="view-description">研究条件を選択して代謝物の変動を表示します。代謝物を選択すると右側の詳細が更新されます。</p></div></div>
 <section class="filters" aria-label="研究条件"><div class="field"><label for="cell">免疫細胞</label><select id="cell"></select></div><div class="field research"><label for="research">研究（アクセッション）</label><select id="research"></select></div><div class="field study"><label for="study">比較条件</label><select id="study"></select><span id="comparison-count" class="filter-count" aria-live="polite"></span></div><div class="field"><label for="study-filter">研究・条件を絞る</label><input id="study-filter" placeholder="ST番号 / MTBLS / LPS"></div><div class="field map-only"><label for="mode">表示</label><select id="mode"><option value="all">すべての代謝物</option><option value="measured">対応代謝物を強調</option><option value="significant">BH q &lt; 0.05 を強調</option><option value="pathway">パスウェイのみ</option></select></div><div class="field search-wrap map-only"><label for="search">代謝物を検索</label><input id="search" placeholder="例：Succinate" autocomplete="off" aria-label="代謝物を検索"></div></section>
-<nav class="view-tabs" role="tablist" aria-label="カタログの探索"><button id="tab-map" role="tab" aria-selected="true" aria-controls="view-map" type="button">代謝パスウェイマップ</button><button id="tab-paper" role="tab" aria-selected="false" aria-controls="view-paper" tabindex="-1" type="button">論文・生物学的解説</button><button id="tab-searchmet" role="tab" aria-selected="false" aria-controls="view-searchmet" tabindex="-1" type="button">代謝物検索</button><button id="tab-similar" role="tab" aria-selected="false" aria-controls="view-similar" tabindex="-1" type="button">類似研究検索</button><button id="tab-statistics" role="tab" aria-selected="false" aria-controls="view-statistics" tabindex="-1" type="button">統計情報</button></nav>
+<nav class="view-tabs" role="tablist" aria-label="カタログの探索"><button id="tab-map" role="tab" aria-selected="true" aria-controls="view-map" type="button">代謝パスウェイマップ</button><button id="tab-paper" role="tab" aria-selected="false" aria-controls="view-paper" tabindex="-1" type="button">論文・生物学的解説</button><button id="tab-searchmet" role="tab" aria-selected="false" aria-controls="view-searchmet" tabindex="-1" type="button">代謝物検索</button><button id="tab-similar" role="tab" aria-selected="false" aria-controls="view-similar" tabindex="-1" type="button">類似研究検索</button></nav>
 <div class="layout"><div class="tab-content"><section class="panel tab-panel" id="view-map" role="tabpanel" aria-labelledby="tab-map" tabindex="0"><div id="map-shared-content"><div class="map-header"><div><h3>代謝パスウェイマップ</h3><p id="map-subtitle"></p></div><div class="toolbar" aria-label="マップ操作"><button type="button" id="open-print-preview">印刷用</button><button type="button" id="download-map-svg" title="表示中のマップを編集可能なSVGで保存">SVG保存</button><button id="minus" title="縮小" aria-label="縮小">−</button><button id="reset" title="標準表示" aria-label="標準表示">100%</button><button id="plus" title="拡大" aria-label="拡大">+</button></div></div>
 <div class="legend" id="map-legend"><span><i class="swatch" style="background:#f9d0c6;border-color:#d98d7c"></i>増加</span><span><i class="swatch" style="background:#d4e6f8;border-color:#8db1d4"></i>減少</span><span><i class="swatch" style="background:#e8eeec"></i>変動小</span><span><i class="swatch" style="background:white;border-style:dashed"></i>対応なし / FCなし</span><span>色：log₂ fold change</span><span class="sig-key">★ BH q &lt; 0.05</span></div><div class="stat-strip" id="counts"></div>
 <div class="map-scroll" id="map-scroll"><svg id="map" viewBox="0 0 1060 760" role="group" aria-label="中心代謝パスウェイマップ"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#9aabaa"/></marker></defs></svg></div><div class="map-footer"><span>模式図：中間反応・補因子・細胞内区画の一部を省略。</span><span id="map-footer-note">変動小：|log₂FC| &lt; 0.3（表示上の基準、非有意と同義ではない）</span></div><div class="map-footer"><button type="button" class="detail-link" id="read-guide">論文・生物学的解説を読む →</button></div></div></section>
 <section class="panel tab-panel" id="view-paper" role="tabpanel" aria-labelledby="tab-paper" tabindex="0" hidden><section class="paper-panel" id="guide-detail"></section></section>
-<section class="panel tab-panel" id="view-practice" role="tabpanel" aria-label="選択研究のデータ解析" tabindex="0" hidden><section class="practice-panel" id="practice-detail"></section></section><section class="panel tab-panel" id="view-similar" role="tabpanel" aria-labelledby="tab-similar" tabindex="0" hidden><section class="similar-panel" id="similar-detail"></section></section><section class="panel tab-panel" id="view-searchmet" role="tabpanel" aria-labelledby="tab-searchmet" tabindex="0" hidden><section class="similar-panel" id="met-search-detail"></section></section><section class="panel tab-panel" id="view-statistics" role="tabpanel" aria-labelledby="tab-statistics" tabindex="0" hidden><section class="similar-panel" id="statistics-detail"></section></section><section class="panel tab-panel" id="view-print" role="tabpanel" aria-label="印刷プレビュー" tabindex="0" hidden><div class="print-preview-toolbar"><p>A4横向きの学習シート。印刷ダイアログでPDFとして保存できます。</p><button type="button" id="back-from-print">マップに戻る</button><button type="button" class="print-action" id="print-page">印刷・PDF保存</button></div><article class="print-sheet" id="print-sheet"></article></section></div>
+<section class="panel tab-panel" id="view-practice" role="tabpanel" aria-label="選択研究のデータ解析" tabindex="0" hidden><section class="practice-panel" id="practice-detail"></section></section><section class="panel tab-panel" id="view-similar" role="tabpanel" aria-labelledby="tab-similar" tabindex="0" hidden><section class="similar-panel" id="similar-detail"></section></section><section class="panel tab-panel" id="view-searchmet" role="tabpanel" aria-labelledby="tab-searchmet" tabindex="0" hidden><section class="similar-panel" id="met-search-detail"></section></section><section class="panel tab-panel" id="view-print" role="tabpanel" aria-label="印刷プレビュー" tabindex="0" hidden><div class="print-preview-toolbar"><p>A4横向きの学習シート。印刷ダイアログでPDFとして保存できます。</p><button type="button" id="back-from-print">マップに戻る</button><button type="button" class="print-action" id="print-page">印刷・PDF保存</button></div><article class="print-sheet" id="print-sheet"></article></section></div>
 <aside class="sidebar"><section class="panel side-card"><h3>選択中の研究</h3><div id="study-detail"></div></section><section class="panel side-card map-only" id="metabolite-detail-card" tabindex="-1"><h3>代謝物の詳細</h3><div id="metabolite-detail" aria-live="polite"></div></section></aside></div>
 </main><div id="gloss-tooltip" class="gloss-tooltip" role="tooltip" hidden></div>
 <script>
@@ -539,7 +539,15 @@ async function initializeCatalog(){
     configureGlossary(terms);
     get('study-count').textContent=new Set(studies.map(s=>s.accession)).size+'研究 ／ '+studies.length+'比較 ／ 参照原著 '+literatureStudies.length+'報';
     get('cell').innerHTML=[...new Set(studies.map(s=>s.cell))].map(c=>'<option>'+esc(c)+'</option>').join('');
-    const requested=new URLSearchParams(location.search).get('study');const initial=studies.find(s=>s.id===requested);if(initial)selectStudy(initial);else setStudyOptions();setZoom(1);showView(literatureStudies.some(s=>s.id===requested)||new URLSearchParams(location.search).get('view')==='paper'?'paper':new URLSearchParams(location.search).get('view')==='practice'?'practice':'map');
+    const params=new URLSearchParams(location.search),requested=params.get('study'),requestedView=params.get('view');const initial=studies.find(s=>String(s.id)===requested);if(initial)selectStudy(initial);else setStudyOptions();setZoom(1);
+    if(requestedView==='searchmet'){
+      const met=params.get('met'),cell=params.get('cell'),q=params.get('q'),fc=Number(params.get('fc'));
+      if(nodes.some(n=>n.id===met))metSearch.node=met;
+      if(studies.some(st=>st.cell===cell))metSearch.cell=cell;
+      if(['0.05','0.01','all'].includes(q))metSearch.q=q;
+      if([0,1.2,1.5,2].includes(fc))metSearch.fc=fc;
+    }
+    showView(literatureStudies.some(s=>String(s.id)===requested)||requestedView==='paper'?'paper':requestedView==='practice'?'practice':requestedView==='searchmet'?'searchmet':'map');
     get('catalog-status').hidden=true;get('catalog-main').classList.remove('catalog-loading');get('catalog-main').setAttribute('aria-busy','false');
   }catch(e){
     get('catalog-main').setAttribute('aria-busy','false');
@@ -659,7 +667,7 @@ get('download-map-svg').onclick=downloadMapSVG;
 
 
 
-const tabs=['map','paper','searchmet','similar','statistics'];
+const tabs=['map','paper','searchmet','similar'];
 const views=[...tabs,'practice','print'];
 const viewDescriptions={map:'研究条件を選択して代謝物の変動を表示します。代謝物を選択すると右側の詳細が更新されます。',paper:'選択した研究の生物学的解説と、公開データ再解析結果・既報の知見との整合性を確認します。',practice:'選択した研究のデータをダウンロードし、Rや生成AIを用いて解析できます。',similar:'選択した研究と代謝物の変動方向が似た研究を探します。',searchmet:'指定した代謝物の変動を比較条件横断で検索します。',statistics:'中心代謝マップの代謝物26種について、変動頻度を比較します。',print:'選択した研究のマップと生物学的解説を、A4横向きの学習シートとして印刷します。'};
 function showView(name,focusTab=false){
@@ -671,9 +679,8 @@ function showView(name,focusTab=false){
   document.body.classList.toggle('map-detail-mode',isMap);
   document.body.classList.toggle('print-mode',name==='print');
   document.body.classList.toggle('similar-mode',name==='similar');
-  document.body.classList.toggle('explore-mode',name==='searchmet'||name==='statistics');
+  document.body.classList.toggle('explore-mode',name==='searchmet');
   if(name==='searchmet'){renderMetSearch();if(metSearch.scope==='full')exploreLoadAll();}
-  if(name==='statistics'){renderStatistics();}
   get('view-description').textContent=viewDescriptions[name];
   if(focusTab){const target=get('tab-'+name)||get('view-'+name);target.focus();target.scrollIntoView({block:'nearest',inline:'nearest'});}
 }
@@ -721,9 +728,7 @@ async function getDifferentialCSV(st){
  return response.text();
 }
 function exploreRefresh(){
- const tab=get('tab-searchmet')?.getAttribute('aria-selected')==='true'?'search':get('tab-statistics')?.getAttribute('aria-selected')==='true'?'stats':null;
- if(tab==='search')renderMetSearchResults();
- if(tab==='stats')renderStatsResults();
+ if(get('tab-searchmet')?.getAttribute('aria-selected')==='true')renderMetSearchResults();
 }
 async function exploreLoadAll(){
  if(exploreLoading)return exploreLoading;
@@ -821,78 +826,6 @@ function renderMetSearchResults(){
  exploreBind(root);get('met-prev').onclick=()=>{a.page--;renderMetSearchResults()};get('met-next').onclick=()=>{a.page++;renderMetSearchResults()};
  get('met-export').onclick=()=>exploreDownload('metabolite_search.csv',['contrast_id','accession','analysis','cell','condition','feature','log2FC','p','q'],rows.map(r=>[r.st.id,r.st.accession,r.st.analysis,r.st.cell,r.st.condition,r.name,r.fc,r.p,r.q]));
 }
-let statsConfig={scope:'map',cell:'',q:'0.05',fc:1.5,sort:'count-desc',mode:'metabolite',page:0,min:1,top:26};
-function renderStatistics(){
- const root=get('statistics-detail');if(!root)return;
- root.innerHTML='<h3>変動代謝物の統計情報</h3><p>中心代謝マップの26物質について、増加・減少が観察された研究数を集計します。</p><div class="similar-controls explore-controls"><label>表示<select id="stats-mode"><option value="metabolite">代謝物別・研究数の図</option><option value="comparison">比較条件別・集計表</option></select></label><label>免疫細胞<select id="stats-cell">'+exploreCells()+'</select></label><label>有意性<select id="stats-q">'+exploreQOptions()+'</select></label><label>最小変動倍率<select id="stats-fc">'+exploreControlOptions()+'</select></label><label>最小評価対象数<select id="stats-min"><option value="1">1</option><option value="5">5</option><option value="10">10</option><option value="20">20</option></select></label><label>並び順<select id="stats-sort"><option value="count-desc">変動数が多い順</option><option value="count-asc">変動数が少ない順</option><option value="rate-desc">変動割合が高い順</option><option value="rate-asc">変動割合が低い順</option><option value="up">増加数が多い順</option><option value="down">減少数が多い順</option></select></label><label id="stats-top-label">図の表示数<select id="stats-top"><option value="10">10物質</option><option value="20">20物質</option><option value="26">すべて（26物質）</option></select></label></div><div id="stats-results" aria-live="polite"></div>';
- for(const [id,k] of [['stats-mode','mode'],['stats-cell','cell'],['stats-q','q'],['stats-fc','fc'],['stats-min','min'],['stats-sort','sort'],['stats-top','top']]){
-  const e=get(id);e.value=String(statsConfig[k]);e.onchange=()=>{statsConfig[k]=['fc','min','top'].includes(k)?Number(e.value):e.value;statsConfig.page=0;get('stats-top-label').hidden=statsConfig.mode!=='metabolite';renderStatsResults();};
- }
- get('stats-top-label').hidden=statsConfig.mode!=='metabolite';renderStatsResults();
-}
-function exploreStatsData(a){
- const comparisons=[],metabolites=new Map();
- for(const st of studies){if(a.cell&&st.cell!==a.cell)continue;const rr=exploreRows(st,a.scope);if(!rr)continue;
-  const evaluable=rr.filter(r=>Number.isFinite(r.fc)&&(a.q==='all'||Number.isFinite(r.q)));
-  const changed=evaluable.filter(r=>r.fc!==0&&exploreFilterRow(r,a.q,a.fc));
-  const up=changed.filter(r=>r.fc>0).length,down=changed.filter(r=>r.fc<0).length;
-  comparisons.push({st,total:rr.length,den:evaluable.length,up,down,count:up+down,rate:evaluable.length?(up+down)/evaluable.length:null,changed});
-  if(a.mode==='metabolite'){
-   const groups=new Map();
-   for(const r of rr){if(!groups.has(r.key))groups.set(r.key,[]);groups.get(r.key).push(r);}
-   for(const [key,items] of groups){
-    if(items.length!==1)continue;const r=items[0];if(!Number.isFinite(r.fc)||(a.q!=='all'&&!Number.isFinite(r.q)))continue;
-    if(!metabolites.has(key))metabolites.set(key,{key,name:a.scope==='map'?(byId[key]?.ja+' / '+byId[key]?.name):r.name,comparisons:0,upComparisons:0,downComparisons:0,studyFlags:new Map()});
-    const m=metabolites.get(key);m.comparisons++;
-    let flag=m.studyFlags.get(st.accession)||0;
-    if(r.fc!==0&&exploreFilterRow(r,a.q,a.fc)){if(r.fc>0){flag|=1;m.upComparisons++;}else{flag|=2;m.downComparisons++;}}
-    m.studyFlags.set(st.accession,flag);
-   }
-  }
- }
- const ms=[...metabolites.values()].map(m=>{
-  let upOnly=0,downOnly=0,both=0;
-  for(const flag of m.studyFlags.values()){if(flag===1)upOnly++;else if(flag===2)downOnly++;else if(flag===3)both++;}
-  const den=m.studyFlags.size,count=upOnly+downOnly+both;
-  return {key:m.key,name:m.name,den,count,upOnly,downOnly,both,up:upOnly+both,down:downOnly+both,rate:count/den,comparisons:m.comparisons,upComparisons:m.upComparisons,downComparisons:m.downComparisons};
- });
- return {comparisons,metabolites:ms};
-}
-function studyFrequencyChart(rows,a){
- if(!rows.length)return '<p class="small-note">集計対象がありません。データ読み込みまたは条件変更をお試しください。</p>';
- const selected=rows.slice(0,a.top);
- const peak=Math.max(1,...selected.map(r=>r.count));
- const step=peak<=5?1:peak<=20?5:peak<=50?10:20;
- const max=Math.ceil(peak/step)*step;
- const ticks=[];for(let n=0;n<=max;n+=step)ticks.push(n);
- const pct=v=>100*v/max;
- const segment=(n,cls,label)=>n?'<span class="'+cls+'" title="'+esc(label+' '+n+'研究')+'" style="width:'+pct(n)+'%"></span>':'';
- return '<section class="frequency-chart" aria-label="代謝物別の変動研究数"><div class="frequency-heading"><div><h4>変動が観察された研究数</h4><p class="small-note">表示 '+selected.length+' / '+rows.length+'物質。代謝物名をクリックすると詳細な比較条件を検索できます。</p></div><span class="frequency-unit">単位：研究</span></div><div class="frequency-legend"><span><i class="freq-up"></i>増加のみ</span><span><i class="freq-down"></i>減少のみ</span><span><i class="freq-both"></i>両方向</span></div><div class="frequency-axis"><div></div><div class="frequency-ticks">'+ticks.map(n=>'<span style="left:'+pct(n)+'%">'+n+'</span>').join('')+'</div><div></div></div><div class="frequency-rows">'+selected.map(r=>'<div class="frequency-row"><button type="button" class="frequency-name detail-link" data-stat-met="'+esc(r.key)+'" title="'+esc(r.name)+'">'+esc(r.name)+'</button><div class="frequency-track" style="--tick:'+pct(step)+'%" role="img" aria-label="'+esc(r.name+'：増加のみ '+r.upOnly+'研究、減少のみ '+r.downOnly+'研究、両方向 '+r.both+'研究、評価可能 '+r.den+'研究')+'">'+segment(r.upOnly,'freq-up','増加のみ')+segment(r.downOnly,'freq-down','減少のみ')+segment(r.both,'freq-both','両方向')+'</div><div class="frequency-value"><strong>'+r.count+'</strong><small> / '+r.den+'</small></div></div>').join('')+'</div><p class="small-note frequency-foot">数値は変動があった研究数 / 評価可能な研究数。同じ研究内の複数比較はアクセッションごとに1件に集約し、増加と減少の両方があれば「両方向」として数えます。</p></section>';
-}
-function renderStatsResults(){
- const root=get('stats-results');if(!root)return;
- const a=statsConfig,d=exploreStatsData(a);
- const rows=(a.mode==='comparison'?d.comparisons:d.metabolites).filter(r=>r.den>=a.min);
- const val=r=>a.sort==='count-asc'?r.count:a.sort==='rate-desc'?-r.rate:a.sort==='rate-asc'?r.rate:a.sort==='up'?-r.up:a.sort==='down'?-r.down:-r.count;
- rows.sort((x,y)=>val(x)-val(y)||y.den-x.den||String(x.name||x.st?.accession).localeCompare(String(y.name||y.st?.accession)));
- const pages=Math.max(1,Math.ceil(rows.length/50));a.page=Math.min(a.page,pages-1);
- const resultRows=rows.slice(a.page*50,a.page*50+50),noTest=d.comparisons.filter(r=>!r.den).length;
- const pct=r=>r.rate==null?'—':(r.rate*100).toFixed(1)+'%';
- const totalStudies=new Set(d.comparisons.map(r=>r.st.accession)).size;
- const isMet=a.mode==='metabolite';
- const progress='<div class="explore-status">'+exploreProgress(a.scope)+'</div>';
- const kpis='<div class="explore-kpis"><div><span>集計した研究</span><strong>'+totalStudies+'</strong></div><div><span>集計した比較</span><strong>'+d.comparisons.length+'</strong></div><div><span>'+(isMet?'変動ありの代謝物名':'変動ありの比較')+'</span><strong>'+(isMet?d.metabolites.filter(r=>r.count>0).length:d.comparisons.filter(r=>r.count>0).length)+'</strong></div><div><span>表示条件を満たす'+(isMet?'名称':'比較')+'</span><strong>'+rows.length+'</strong></div></div>';
- const note='<p class="small-note">'+(isMet?'分母は対象物質のFC'+(a.q==='all'?'':'・q値')+'が算出された研究数。注目代謝物では名称対応済みの結果を集計します（例：succinate / succinic acid、malate / malic acid）。研究内の比較数や測定範囲・検出力の違いには注意が必要です。':'分母は'+(a.q==='all'?'FC算出可能':'FC・q値算出可能')+'な項目数。分母ゼロの'+noTest+'比較は順位外です。測定範囲・サンプル数・検出力が異なるため、変動数のみで生物学的重要性は比較できません。')+'</p>';
- const actions='<div class="explore-actions"><button class="similar-button" id="stats-export" '+(!rows.length?'disabled':'')+'>集計CSV</button></div>';
- const table=rows.length?(isMet?'<div class="similar-table-wrap"><table class="similar-table"><thead><tr><th>代謝物名</th><th>評価可能研究数</th><th>増加のみ</th><th>減少のみ</th><th>両方向</th><th>変動研究数</th><th>研究割合</th></tr></thead><tbody>'+resultRows.map(r=>'<tr><td><button class="detail-link" data-stat-met="'+esc(r.key)+'">'+esc(r.name)+'</button></td><td>'+r.den+'</td><td class="sim-positive">'+r.upOnly+'</td><td class="sim-negative">'+r.downOnly+'</td><td>'+r.both+'</td><td><strong>'+r.count+'</strong></td><td>'+pct(r)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="similar-table-wrap"><table class="similar-table"><thead><tr><th>研究・比較条件</th><th>全項目</th><th>評価可能</th><th>増加</th><th>減少</th><th>変動数</th><th>変動割合</th></tr></thead><tbody>'+resultRows.map(r=>'<tr><td>'+exploreLink(r.st)+(r.count?'<details class="similar-details"><summary>変動項目 '+r.count+'件</summary>'+r.changed.map(v=>esc(v.name)+' ('+fmt(v.fc)+')').join('、')+'</details>':'')+'</td><td>'+r.total+'</td><td>'+r.den+'</td><td class="sim-positive">'+r.up+'</td><td class="sim-negative">'+r.down+'</td><td><strong>'+r.count+'</strong></td><td><div class="explore-bar"><i style="width:'+Math.min(100,r.rate*100)+'%"></i></div>'+pct(r)+'</td></tr>').join('')+'</tbody></table></div>'):'<p class="small-note">集計対象がありません。データ読み込みまたは条件変更をお試しください。</p>';
- const navigation='<div class="explore-pages"><button class="similar-button" id="stats-prev" '+(a.page===0?'disabled':'')+'>前へ</button><span>'+(a.page+1)+' / '+pages+'</span><button class="similar-button" id="stats-next" '+(a.page>=pages-1?'disabled':'')+'>次へ</button></div>';
- const wasOpen=get('stats-table-details')?.open;
- root.innerHTML=progress+kpis+(isMet?studyFrequencyChart(rows,a):'')+note+actions+(isMet?'<details class="frequency-details" id="stats-table-details" '+(wasOpen?'open':'')+'><summary>集計表を表示（全'+rows.length+'件）</summary>'+table+navigation+'</details>':table+navigation);
- exploreBind(root);root.querySelectorAll('[data-stat-met]').forEach(b=>b.onclick=()=>{metSearch.scope=a.scope;if(a.scope==='map')metSearch.node=b.dataset.statMet;else {metSearch.query=b.dataset.statMet;metSearch.match='exact';}metSearch.cell=a.cell;metSearch.q=a.q;metSearch.fc=a.fc;metSearch.dir='both';metSearch.page=0;showView('searchmet',true);});
- get('stats-prev').onclick=()=>{a.page--;renderStatsResults()};get('stats-next').onclick=()=>{a.page++;renderStatsResults()};
- get('stats-export').onclick=()=>{if(!isMet)exploreDownload('comparison_statistics.csv',['contrast_id','accession','analysis','cell','condition','total','evaluable','up','down','changed','fraction'],rows.map(r=>[r.st.id,r.st.accession,r.st.analysis,r.st.cell,r.st.condition,r.total,r.den,r.up,r.down,r.count,r.rate]));else exploreDownload('metabolite_study_frequency.csv',['feature','evaluable_studies','up_only_studies','down_only_studies','both_direction_studies','changed_studies','study_fraction','evaluable_comparisons','up_comparisons','down_comparisons'],rows.map(r=>[r.name,r.den,r.upOnly,r.downOnly,r.both,r.count,r.rate,r.comparisons,r.upComparisons,r.downComparisons]));};
-}
-
 // Differential-profile ORA: same explicit educational sets and input data for R and MCP.
 const diffOraGroups={Glycolysis:['glc','g6p','f6p','fbp','gap','pyr','lac'],TCA:['acc','cit','acon','iso','akg','scoa','suc','fum','mal','oaa'],TCA_itaconate:['acc','cit','acon','iso','akg','scoa','suc','fum','mal','oaa','ita'],Pentose_phosphate:['g6p','pg6','r5p'],Glutamine:['glutamine','glutamate','akg'],Arginine:['arg','orn','citr']};
 function differentialOraSets(st){
