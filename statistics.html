@@ -248,9 +248,9 @@ function renderStatsResults(){
 
 async function initializeStatistics(){
  try{
-  const [catalog,profiles]=await Promise.all([getJSON('./data/catalog-all.json.gz'),getJSON('./data/profiles-all.json.gz')]);
+  const [catalog,profiles,studySummaries]=await Promise.all([getJSON('./data/catalog-all.json.gz'),getJSON('./data/profiles-all.json.gz'),getJSON('./data/study-summaries-ja.json').catch(()=>({}))]);
   if(!Array.isArray(catalog)||!catalog.length||new Set(catalog.map(st=>st.id)).size!==catalog.length)throw Error('一覧データの形式が不正です');
-  studies=catalog.filter(st=>!isLiterature(st)).map(st=>{const profile=profiles[st.id];if(!profile||!profile.features||!profile.data)throw Error('研究データが不足しています: '+st.id);return {...st,...profile};});
+  studies=catalog.filter(st=>!isLiterature(st)).map(st=>{const profile=profiles[st.id];if(!profile||!profile.features||!profile.data)throw Error('研究データが不足しています: '+st.id);return {...st,...profile,summaryJa:studySummaries?.[st.accession]||''};});
   if(!studies.length)throw Error('研究データがありません');
   renderStatistics();
  }catch(e){console.error(e);get('statistics-detail').innerHTML='<p>統計情報を読み込めませんでした。</p><button class="similar-button" id="stats-retry">再読み込み</button>';get('stats-retry').onclick=()=>location.reload();}
@@ -271,6 +271,14 @@ function hideStudyPreview(){
 function positionStudyPreview(){
  if(previewTrigger&&!previewTrigger.isConnected)hideStudyPreview();
 }
+function comparisonOverview(st){
+ const rows=Object.entries(st.features||{}).filter(([id])=>byId[id]).map(([id,f])=>({id,fc:exploreNumber(f?.fc??st.data?.[id]),q:exploreNumber(f?.q)})).filter(r=>Number.isFinite(r.fc)&&Number.isFinite(r.q));
+ if(!rows.length)return '中心代謝マップ対応物質について、FCとq値の両方が算出された項目はありません。';
+ const hits=rows.filter(r=>r.q<0.05&&r.fc!==0);
+ const up=hits.filter(r=>r.fc>0).length,down=hits.filter(r=>r.fc<0).length;
+ const examples=hits.slice().sort((a,b)=>Math.abs(b.fc)-Math.abs(a.fc)).slice(0,3).map(r=>byId[r.id].ja+' '+(r.fc>0?'+':'')+r.fc.toFixed(2));
+ return '評価可能 '+rows.length+'物質、BH q < 0.05：増加 '+up+'・減少 '+down+'。'+(examples.length?'変動例（log₂FC）：'+examples.join('、')+'。':'この基準で変動を確認できた物質はありません。');
+}
 function openStudyPreview(button,st){
  if(previewTrigger===button&&!sharedPreview.hidden)return;
  const slot=button.closest('.study-preview-layout')?.querySelector('.study-preview-slot');if(!slot)return;
@@ -282,14 +290,16 @@ function openStudyPreview(button,st){
  const sourceTitle=st.sourceTitle||st.paper||st.title||st.accession;
  const sourceLink=st.url&&/^https?:\/\//i.test(st.url)?'<a href="'+esc(st.url)+'" target="_blank" rel="noopener">元データ</a>':'';
  const curated=st.detail!=='bulk';
- panel.innerHTML='<div class="study-preview-head"><strong>'+esc(st.accession)+' · '+esc(st.repository||'研究情報')+'</strong><button type="button" class="study-preview-close" aria-label="閉じる">×</button></div><p class="study-preview-title">'+esc(sourceTitle)+'</p><dl>'+parts.join('')+'</dl>'+(curated?'<div class="study-preview-summary" id="study-preview-summary"><span class="small-note">研究概要を読み込んでいます…</span></div>':'<p class="study-preview-note">公開データの登録情報に基づく概要（原著未個別照合）。</p>')+'<div class="study-preview-actions"><a class="study-preview-map" href="./?study='+encodeURIComponent(st.id)+'">パスウェイマップを開く →</a>'+sourceLink+'</div>';
+ const overview=st.summaryJa||((st.cellDetail||st.cell||'免疫細胞')+'を対象とした公開メタボローム・脂質データ。登録タイトル・比較条件を参照。');
+ const summaryLabel=curated?'研究概要':'研究概要（登録情報に基づく）';
+ panel.innerHTML='<div class="study-preview-head"><strong>'+esc(st.accession)+' · '+esc(st.repository||'研究情報')+'</strong><button type="button" class="study-preview-close" aria-label="閉じる">×</button></div><p class="study-preview-title">'+esc(sourceTitle)+'</p><div class="study-preview-summary"><strong>'+summaryLabel+'</strong><p>'+esc(overview)+'</p></div><dl>'+parts.join('')+'</dl><div class="study-preview-summary"><strong>選択した比較の再解析（中心代謝）</strong><p>'+esc(comparisonOverview(st))+'</p></div>'+(curated?'<div class="study-preview-summary" id="study-preview-summary"><span class="small-note">研究概要を読み込んでいます…</span></div>':'<p class="study-preview-note">公開データの登録情報に基づく概要（原著未個別照合）。</p>')+'<div class="study-preview-actions"><a class="study-preview-map" href="./?study='+encodeURIComponent(st.id)+'">パスウェイマップを開く →</a>'+sourceLink+'</div>';
  panel.hidden=false;panel.scrollTop=0;positionStudyPreview();
  panel.querySelector('.study-preview-close').onclick=()=>{hideStudyPreview();button.focus({preventScroll:true});hideStudyPreview();if(narrowPreview())button.scrollIntoView({block:'center'});};
  const map=panel.querySelector('.study-preview-map');
  if(typeof selectStudy==='function'&&typeof showView==='function')map.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();hideStudyPreview();selectStudy(st);showView('map',true);};
  if(curated){
   const request=typeof getStudyDetail==='function'?getStudyDetail(st):getJSON('./data/'+st.detail);
-  request.then(d=>{if(token!==previewToken||panel.hidden)return;const box=get('study-preview-summary');if(!box)return;box.innerHTML='<strong>原著の結果・解釈</strong><p>'+esc(d.result||'')+'</p>'+(d.interpretation?'<p>'+esc(d.interpretation)+'</p>':'');positionStudyPreview();}).catch(()=>{if(token===previewToken&&!panel.hidden){const box=get('study-preview-summary');if(box)box.textContent='研究概要を取得できませんでした。元データを参照してください。';positionStudyPreview();}});
+  request.then(d=>{if(token!==previewToken||panel.hidden)return;const box=get('study-preview-summary');if(!box)return;box.innerHTML='<strong>'+(st.doi?'原著の結果・解釈':'データセットと再解析の概要')+'</strong><p>'+esc(d.result||'')+'</p>'+(d.interpretation?'<p>'+esc(d.interpretation)+'</p>':'');positionStudyPreview();}).catch(()=>{if(token===previewToken&&!panel.hidden){const box=get('study-preview-summary');if(box)box.textContent='研究概要を取得できませんでした。元データを参照してください。';positionStudyPreview();}});
  }
 }
 function bindStudyPreviews(root,attr){
