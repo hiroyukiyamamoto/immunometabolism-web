@@ -115,11 +115,23 @@ header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-wid
 @media(max-width:720px){.stats-page{padding:16px 12px 28px}.stats-page .similar-panel{padding:12px}.stats-page .frequency-row,.stats-page .frequency-axis{grid-template-columns:minmax(95px,39%) minmax(0,1fr) 48px;gap:6px}.stats-page .frequency-name{font-size:11px}.stats-page .frequency-track{height:20px}.stats-page .frequency-value{font-size:12px}}
 
 .study-preview{position:fixed;z-index:1200;width:min(438px,calc(100vw - 24px));max-height:min(72vh,560px);overflow:auto;background:#fff;border:1px solid #bed1cc;box-shadow:0 10px 32px #172c312b;border-radius:11px;padding:15px 17px;color:var(--ink);font-size:13px;line-height:1.55;overflow-wrap:anywhere;text-align:left}.study-preview[hidden]{display:none!important}.study-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.study-preview-head strong{color:var(--teal);font-size:15px}.study-preview-close{border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;padding:4px}.study-preview-title{font-weight:650;color:var(--ink);margin:0 0 9px;font-size:14px}.study-preview dl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 8px;margin:10px 0}.study-preview dt{color:var(--muted)}.study-preview dd{margin:0}.study-preview-summary{margin:8px 0;padding:9px 11px;background:#f0f6f4;border-radius:6px}.study-preview-summary p{margin:4px 0}.study-preview-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.study-preview-actions a{color:var(--teal);font-weight:650}.study-preview-note{margin:6px 0;color:var(--muted);font-size:12px}.study-preview-trigger{cursor:pointer}.study-preview-trigger:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* Dedicated study information column: never overlaps results. */
+.study-preview-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(292px,28vw,365px);align-items:start;gap:16px;width:100%;min-width:0}
+.study-preview-layout>.similar-table-wrap{min-width:0;max-width:100%;overflow-x:auto}
+.study-preview-slot{min-width:0;position:sticky;top:12px;align-self:start}
+.study-preview-empty{border:1px solid var(--line);background:#f7faf9;border-radius:10px;padding:15px;color:var(--muted);font-size:13px;line-height:1.6}
+.study-preview-empty strong{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.study-preview-empty[hidden]{display:none!important}
+.study-preview{position:static;width:100%;max-height:calc(100vh - 32px);box-shadow:none;border-color:var(--line);padding:15px;overflow:auto}
+.study-preview-layout tr.study-preview-selected>td{background:#edf6f3}
+.explore-mode #view-searchmet,.similar-mode #view-similar,.stats-page #statistics-detail{overflow:visible}
+@media(max-width:900px){.study-preview-layout{grid-template-columns:minmax(0,1fr);gap:12px}.study-preview-slot{grid-row:1;position:static}.study-preview-slot:has(.study-preview-empty:not([hidden])){display:none}.study-preview{max-height:none}}
 </style></head><body><header><div class="header-inner"><div class="brand"><div class="brand-icon"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l8 7 8-8M16 16l-7 8m7-8 8 9"/><circle cx="8" cy="9" r="3" fill="#e0efeb"/><circle cx="24" cy="8" r="3" fill="#e0efeb"/><circle cx="16" cy="16" r="3" fill="#e0efeb"/><circle cx="9" cy="24" r="3" fill="#e0efeb"/><circle cx="24" cy="25" r="3" fill="#e0efeb"/></svg></div><div><h1><a class="catalog-home" href="./" aria-label="Immune Metabolism Catalog トップページへ">Immune Metabolism Catalog</a></h1><p>免疫代謝の研究データを中心代謝マップで読み解く</p></div></div><div class="header-actions"><a class="header-about-link" href="./">カタログに戻る</a><a class="header-about-link" href="analysis.html" target="_blank" rel="noopener" title="別タブで開く">データ解析例 ↗</a><a class="header-about-link" href="about.html" target="_blank" rel="noopener" title="別タブで開く">このサイトについて ↗</a></div></div></header>
 <main class="stats-page" aria-busy="true" id="stats-main">
 <div class="intro"><div><h2>統計情報</h2><p>収録された公開研究データの中心代謝における変動頻度を比較します。</p></div></div>
 <section class="panel similar-panel" id="statistics-detail" aria-live="polite"><p role="status">研究データを読み込んでいます…</p></section>
-</main><aside id="study-preview" class="study-preview" role="dialog" aria-modal="false" aria-label="研究プレビュー" hidden></aside>
+</main><aside id="study-preview" class="study-preview" role="region" aria-label="研究プレビュー" hidden></aside>
 <script>
 let studies=[];
 const get=id=>document.getElementById(id);
@@ -246,36 +258,33 @@ async function initializeStatistics(){
 }
 
 // Research previews: metadata first; curated summaries are loaded only when requested.
-let previewTrigger=null,previewPinned=false,previewTimer=null,previewToken=0;
-const previewPanel=()=>get('study-preview');
+let previewTrigger=null,previewSlot=null,previewToken=0;
+const sharedPreview=get('study-preview');
+const previewPanel=()=>sharedPreview;
+const narrowPreview=()=>matchMedia('(max-width:900px)').matches;
 function hideStudyPreview(){
- clearTimeout(previewTimer);previewToken++;
- if(previewTrigger)previewTrigger.setAttribute('aria-expanded','false');
- previewTrigger=null;previewPinned=false;previewPanel().hidden=true;
+ previewToken++;
+ if(previewTrigger){previewTrigger.setAttribute('aria-expanded','false');previewTrigger.closest('tr')?.classList.remove('study-preview-selected');}
+ if(previewSlot)previewSlot.querySelector('.study-preview-empty')?.removeAttribute('hidden');
+ previewTrigger=null;previewSlot=null;sharedPreview.hidden=true;if(sharedPreview.parentElement!==document.body)document.body.append(sharedPreview);
 }
-function delayHideStudyPreview(){clearTimeout(previewTimer);if(!previewPinned)previewTimer=setTimeout(()=>{if(!previewPanel().matches(':hover')&&!previewTrigger?.matches(':hover')&&!previewPanel().contains(document.activeElement)&&document.activeElement!==previewTrigger)hideStudyPreview();},170);}
 function positionStudyPreview(){
- if(!previewTrigger||!previewTrigger.isConnected){hideStudyPreview();return;}
- const panel=previewPanel(),r=previewTrigger.getBoundingClientRect();
- if(r.bottom<0||r.top>innerHeight){hideStudyPreview();return;}
- const w=panel.offsetWidth,h=panel.offsetHeight;
- panel.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
- const top=r.bottom+h+9<=innerHeight-12?r.bottom+7:r.top-h-7>=12?r.top-h-7:Math.max(12,Math.min(r.bottom+7,innerHeight-h-12));
- panel.style.top=top+'px';
+ if(previewTrigger&&!previewTrigger.isConnected)hideStudyPreview();
 }
-function openStudyPreview(button,st,pin=false){
- clearTimeout(previewTimer);
- if(previewTrigger===button&&!previewPanel().hidden){if(pin){if(previewPinned){hideStudyPreview();return;}previewPinned=true;}return;}
- hideStudyPreview();previewTrigger=button;previewPinned=pin;button.setAttribute('aria-expanded','true');
- const panel=previewPanel(),token=++previewToken,parts=[];
+function openStudyPreview(button,st){
+ if(previewTrigger===button&&!sharedPreview.hidden)return;
+ const slot=button.closest('.study-preview-layout')?.querySelector('.study-preview-slot');if(!slot)return;
+ hideStudyPreview();previewTrigger=button;previewSlot=slot;button.setAttribute('aria-expanded','true');button.closest('tr')?.classList.add('study-preview-selected');
+ slot.querySelector('.study-preview-empty').hidden=true;slot.append(sharedPreview);
+ const panel=sharedPreview,token=++previewToken,parts=[];
  const field=(label,value)=>{if(value!==undefined&&value!==null&&String(value).trim())parts.push('<dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd>');};
  field('細胞種',st.cellDetail||st.cell);field('生物種',st.species);field('処理・刺激',st.treatment);field('対照群'+(st.n?.[0]!=null?' (n='+st.n[0]+')':''),st.control);field('比較群'+(st.n?.[1]!=null?' (n='+st.n[1]+')':''),st.comparison);field('解析ID',st.analysis);
  const sourceTitle=st.sourceTitle||st.paper||st.title||st.accession;
  const sourceLink=st.url&&/^https?:\/\//i.test(st.url)?'<a href="'+esc(st.url)+'" target="_blank" rel="noopener">元データ</a>':'';
  const curated=st.detail!=='bulk';
  panel.innerHTML='<div class="study-preview-head"><strong>'+esc(st.accession)+' · '+esc(st.repository||'研究情報')+'</strong><button type="button" class="study-preview-close" aria-label="閉じる">×</button></div><p class="study-preview-title">'+esc(sourceTitle)+'</p><dl>'+parts.join('')+'</dl>'+(curated?'<div class="study-preview-summary" id="study-preview-summary"><span class="small-note">研究概要を読み込んでいます…</span></div>':'<p class="study-preview-note">公開データの登録情報に基づく概要（原著未個別照合）。</p>')+'<div class="study-preview-actions"><a class="study-preview-map" href="./?study='+encodeURIComponent(st.id)+'">パスウェイマップを開く →</a>'+sourceLink+'</div>';
- panel.hidden=false;positionStudyPreview();
- panel.querySelector('.study-preview-close').onclick=()=>{hideStudyPreview();button.focus({preventScroll:true});hideStudyPreview();};
+ panel.hidden=false;panel.scrollTop=0;positionStudyPreview();
+ panel.querySelector('.study-preview-close').onclick=()=>{hideStudyPreview();button.focus({preventScroll:true});hideStudyPreview();if(narrowPreview())button.scrollIntoView({block:'center'});};
  const map=panel.querySelector('.study-preview-map');
  if(typeof selectStudy==='function'&&typeof showView==='function')map.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();hideStudyPreview();selectStudy(st);showView('map',true);};
  if(curated){
@@ -287,21 +296,18 @@ function bindStudyPreviews(root,attr){
  if(previewTrigger&&!previewTrigger.isConnected)hideStudyPreview();
  root.querySelectorAll('['+attr+']').forEach(b=>{
   const id=b.getAttribute(attr),st=studies.find(s=>String(s.id)===String(id));if(!st)return;
-  b.classList.add('study-preview-trigger');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','study-preview');b.setAttribute('aria-haspopup','dialog');
-  b.onpointerenter=e=>{if(e.pointerType!=='touch')openStudyPreview(b,st);};
-  b.onpointerleave=delayHideStudyPreview;
-  b.onfocus=()=>openStudyPreview(b,st);
-  b.onblur=delayHideStudyPreview;
-  b.onclick=e=>{openStudyPreview(b,st,true);if(e.detail===0&&previewPinned)previewPanel().querySelector('.study-preview-map')?.focus({preventScroll:true});};
+  const wrap=b.closest('.similar-table-wrap');if(!wrap)return;
+  if(!wrap.parentElement.classList.contains('study-preview-layout')){
+   const layout=document.createElement('div'),slot=document.createElement('aside');layout.className='study-preview-layout';slot.className='study-preview-slot';
+   slot.innerHTML='<div class="study-preview-empty"><strong>研究の概要</strong>研究番号にマウスを置くと、ここに研究内容が表示されます。</div>';
+   wrap.before(layout);layout.append(wrap,slot);
+  }
+  b.classList.add('study-preview-trigger');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','study-preview');b.removeAttribute('aria-haspopup');
+  b.onpointerenter=e=>{if(e.pointerType!=='touch'&&!narrowPreview())openStudyPreview(b,st);};
+  b.onfocus=()=>{if(!narrowPreview())openStudyPreview(b,st);};
+  b.onclick=e=>{openStudyPreview(b,st);if(narrowPreview())sharedPreview.scrollIntoView({block:'start'});if(e.detail===0)sharedPreview.querySelector('.study-preview-map')?.focus({preventScroll:true});};
  });
 }
-previewPanel().addEventListener('pointerenter',()=>clearTimeout(previewTimer));
-previewPanel().addEventListener('pointerleave',delayHideStudyPreview);
-previewPanel().addEventListener('focusout',delayHideStudyPreview);
-document.addEventListener('pointerdown',e=>{if(previewTrigger&&!previewPanel().contains(e.target)&&!previewTrigger.contains(e.target))hideStudyPreview();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&previewTrigger){const b=previewTrigger;hideStudyPreview();b.focus({preventScroll:true});hideStudyPreview();}});
-window.addEventListener('resize',()=>{if(previewTrigger)positionStudyPreview();});
-window.addEventListener('scroll',()=>{if(previewTrigger)positionStudyPreview();},{passive:true});
-
 initializeStatistics();
 </script></body></html>
