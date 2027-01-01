@@ -126,7 +126,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-wid
 <section class="panel tab-panel" id="view-paper" role="tabpanel" aria-labelledby="tab-paper" tabindex="0" hidden><section class="paper-panel" id="guide-detail"></section></section>
 <section class="panel tab-panel" id="view-practice" role="tabpanel" aria-label="選択研究のデータ解析" tabindex="0" hidden><section class="practice-panel" id="practice-detail"></section></section><section class="panel tab-panel" id="view-similar" role="tabpanel" aria-labelledby="tab-similar" tabindex="0" hidden><section class="similar-panel" id="similar-detail"></section></section><section class="panel tab-panel" id="view-searchmet" role="tabpanel" aria-labelledby="tab-searchmet" tabindex="0" hidden><section class="similar-panel" id="met-search-detail"></section></section><section class="panel tab-panel" id="view-print" role="tabpanel" aria-label="印刷プレビュー" tabindex="0" hidden><div class="print-preview-toolbar"><p>A4横向きの研究データ・解説シート。印刷ダイアログでPDFとして保存できます。</p><button type="button" id="back-from-print">マップに戻る</button><button type="button" class="print-action" id="print-page">印刷・PDF保存</button></div><article class="print-sheet" id="print-sheet"></article></section></div>
 <aside class="sidebar"><section class="panel side-card"><h3>選択中の研究</h3><div id="study-detail"></div></section><section class="panel side-card map-only" id="metabolite-detail-card" tabindex="-1"><h3>代謝物の詳細</h3><div id="metabolite-detail" aria-live="polite"></div></section></aside></div>
-</main>
+</main><div id="gloss-tooltip" class="gloss-tooltip" role="tooltip" hidden></div>
 <script>
 let studies=[],literatureStudies=[],literatureComparison=null;
 
@@ -369,7 +369,47 @@ function renderPrint(detail){if(isLiterature(study)){renderLiteraturePrint(detai
   get('print-map-holder').append(mapped);
 }
 
-function hideGloss(){}
+let glossary=[],termLookup,termPattern;
+function configureGlossary(values){glossary=values;termLookup=new Map(glossary.flatMap(([label,aliases,def])=>aliases.map(a=>[a,[label,def]])));termPattern=new RegExp([...termLookup.keys()].sort((a,b)=>b.length-a.length).map(a=>{const escaped=a.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\function hideGloss(){}
+
+');return /^[A-Za-z]/.test(a)?'(?<![A-Za-z0-9])'+escaped+'(?![A-Za-z0-9])':escaped}).join('|'),'g');}
+let glossActive=null;
+function hideGloss(){const tooltip=get('gloss-tooltip');if(glossActive){glossActive.removeAttribute('aria-describedby');glossActive=null}tooltip.hidden=true}
+function showGloss(button,label,definition){
+  hideGloss();const tooltip=get('gloss-tooltip');glossActive=button;tooltip.replaceChildren();
+  const title=document.createElement('strong');title.textContent=label;tooltip.append(title,document.createTextNode(definition));tooltip.hidden=false;button.setAttribute('aria-describedby','gloss-tooltip');
+  const r=button.getBoundingClientRect(),w=tooltip.offsetWidth,h=tooltip.offsetHeight;
+  tooltip.style.left=Math.max(12,Math.min(r.left+((r.width-w)/2),window.innerWidth-w-12))+'px';
+  tooltip.style.top=(r.bottom+h+12<=window.innerHeight?r.bottom+7:Math.max(8,r.top-h-7))+'px';
+}
+function enhanceGlossary(){
+  hideGloss();if(!termPattern)return;const root=get('guide-detail');const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement.closest('a,button,summary,.paper-meta,.guide-note,.guide-preview-note')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+  const texts=[];while(walker.nextNode())texts.push(walker.currentNode);
+  const seen=new Set();let count=0;
+  for(const node of texts){
+    const value=node.nodeValue;const matches=[...value.matchAll(termPattern)];if(!matches.length)continue;
+    const fragment=document.createDocumentFragment();let from=0;let changed=false;
+    for(const match of matches){
+      const [label,definition]=termLookup.get(match[0]);
+      if(seen.has(label))continue;seen.add(label);
+      fragment.append(document.createTextNode(value.slice(from,match.index)));
+      const b=document.createElement('button');b.type='button';b.className='gloss-trigger';b.textContent=match[0];b.setAttribute('aria-label',match[0]+'：用語解説');
+      b.addEventListener('mouseenter',()=>showGloss(b,label,definition));b.addEventListener('mouseleave',()=>{if(document.activeElement!==b)hideGloss()});
+      b.addEventListener('focus',()=>showGloss(b,label,definition));b.addEventListener('blur',hideGloss);b.addEventListener('click',()=>showGloss(b,label,definition));
+      fragment.append(b);from=match.index+match[0].length;changed=true;count++;
+    }
+    if(changed){fragment.append(document.createTextNode(value.slice(from)));node.replaceWith(fragment)}
+  }
+  if(count){
+    const note=document.createElement('p');note.className='gloss-hint';note.textContent='点線の付いた用語にマウスを乗せるか、タップすると用語解説が表示されます。';
+    root.querySelector('h3').after(note);
+    const sources=document.createElement('p');sources.className='gloss-hint';sources.innerHTML='用語の参考資料：<a href="https://www.ncbi.nlm.nih.gov/books/NBK27129/" target="_blank" rel="noopener">Janeway Immunobiology</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7786975/" target="_blank" rel="noopener">Metabolic reprogramming in macrophage responses</a>。用語解説は未監修です。';root.append(sources);
+  }
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.gloss-trigger'))hideGloss()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideGloss()});
+window.addEventListener('resize',hideGloss);window.addEventListener('scroll',hideGloss,{passive:true});
+
 
 let similarThreshold=1.5,similarMin=3,similarSort='agree',similarPathway='all';
 const similarityPathways={
@@ -472,13 +512,13 @@ function renderStudyText(){
   const st=study,token=++detailRequest;
   hideGloss();get('read-guide').onclick=()=>showView('paper',true);
   const loaded=detailCache.get(st.id);
-  if(loaded){renderPaper(loaded);renderPrint(loaded);get('print-page').disabled=false;return}
+  if(loaded){renderPaper(loaded);enhanceGlossary();renderPrint(loaded);get('print-page').disabled=false;return}
   get('print-page').disabled=true;
   get('guide-detail').innerHTML='<p class="detail-load-note">論文解説を読み込んでいます…</p>';
   get('print-sheet').innerHTML='<p class="detail-load-note">印刷用の解説を読み込んでいます…</p>';
   getStudyDetail(st).then(detail=>{
     if(token!==detailRequest||study.id!==st.id)return;
-    renderPaper(detail);renderPrint(detail);get('print-page').disabled=false;
+    renderPaper(detail);enhanceGlossary();renderPrint(detail);get('print-page').disabled=false;
   }).catch(()=>{
     if(token!==detailRequest||study.id!==st.id)return;
     const message='<p class="detail-load-note">研究解説を読み込めませんでした。</p><button class="similar-button" type="button" data-retry-detail>再読み込み</button>';
@@ -488,7 +528,7 @@ function renderStudyText(){
 }
 async function initializeCatalog(){
   try{
-    const [catalog,profiles,comparison]=await Promise.all([getJSON('./data/catalog-all.json.gz'),getJSON('./data/profiles-all.json.gz'),getJSON('./data/literature-comparisons.json')]);
+    const [catalog,profiles,comparison,terms]=await Promise.all([getJSON('./data/catalog-all.json.gz'),getJSON('./data/profiles-all.json.gz'),getJSON('./data/literature-comparisons.json'),getJSON('./data/glossary.json').catch(()=>[])]);
     if(!Array.isArray(catalog)||!catalog.length||new Set(catalog.map(st=>st.id)).size!==catalog.length)throw Error('一覧データの形式が不正です');
     const allRecords=catalog.map(st=>{
       const profile=profiles[st.id];
@@ -497,6 +537,7 @@ async function initializeCatalog(){
     });
     studies=allRecords.filter(s=>!isLiterature(s));literatureStudies=allRecords.filter(isLiterature);literatureComparison=comparison;
     if(!studies.length||!comparison?.references?.every(ref=>literatureStudies.some(st=>st.id===ref.id)))throw Error('照合用文献データの形式が不正です');
+    if(Array.isArray(terms)&&terms.length)configureGlossary(terms);
     get('study-count').textContent=new Set(studies.map(s=>s.accession)).size+'研究 ／ '+studies.length+'比較 ／ 参照原著 '+literatureStudies.length+'報';
     get('cell').innerHTML=[...new Set(studies.map(s=>s.cell))].map(c=>'<option>'+esc(c)+'</option>').join('');
     const params=new URLSearchParams(location.search),requested=params.get('study'),requestedView=params.get('view');const initial=studies.find(s=>String(s.id)===requested);if(initial)selectStudy(initial);else setStudyOptions();setZoom(1);
