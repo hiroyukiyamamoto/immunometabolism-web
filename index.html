@@ -65,7 +65,22 @@ header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-wid
 .map-mode .layout{grid-template-columns:minmax(0,1fr)}
 .map-mode .sidebar{display:none}
 .map-mode .map-scroll,.map-detail-mode .map-scroll{min-width:0}
-.map-detail-mode .sidebar>.side-card{min-width:0}
+.map-detail-mode .container{max-width:none}
+.map-detail-mode .layout{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:14px}
+.map-detail-mode .sidebar{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);align-items:start;gap:14px}
+.map-detail-mode .sidebar>.side-card{min-width:0;overflow-wrap:anywhere}
+.map-detail-mode .map-scroll svg{min-width:0}
+.map-detail-mode .node-label{font-size:14px}
+.map-detail-mode .node-value{font-size:11px}
+.map-detail-mode .side-card{padding:14px}
+@media(max-width:1050px){
+  .map-detail-mode .layout{grid-template-columns:minmax(0,1fr)}
+  .map-detail-mode .sidebar{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+}
+@media(max-width:760px){
+  .map-detail-mode .sidebar{grid-template-columns:minmax(0,1fr)}
+  .map-detail-mode .map-scroll svg{min-width:460px}
+}
 .explore-mode .layout{grid-template-columns:minmax(0,1fr)}.explore-mode .sidebar{display:none}
 .explore-controls label{min-width:130px;flex:1}.explore-controls label[hidden]{display:none}
 .explore-controls input,.explore-controls select{width:100%;min-width:0}
@@ -639,7 +654,7 @@ function renderAbout(){
 }
 
 const views=['map','mapdetail','paper','practice','similar','searchmet','statistics','print','about'];
-const viewDescriptions={mapdetail:'マップと研究情報・代謝物の詳細を横に並べて確認します。代謝物を選択すると詳細が更新されます。',map:'研究条件を選択して代謝物の変動を大きなマップに表示します。詳しい情報は「マップ・詳細」タブで確認できます。',paper:'選択した研究の生物学的解説と、公開データ再解析結果・既報の知見との整合性を確認します。',practice:'選択した研究のデータをダウンロードし、Rや生成AIを用いて解析できます。',similar:'選択した研究と代謝物の変動方向が似た研究を探します。',searchmet:'指定した代謝物の変動を比較条件横断で検索します。',statistics:'中心代謝マップの代謝物26種について、変動頻度を比較します。',print:'選択した研究のマップと生物学的解説を、A4横向きの学習シートとして印刷します。',about:'サイトの目的、データの出典、関連論文と解析ツール。'};
+const viewDescriptions={mapdetail:'マップ、選択中の研究、代謝物の詳細を横に並べて確認します。代謝物を選択すると詳細が更新されます。',map:'研究条件を選択して代謝物の変動を大きなマップに表示します。詳しい情報は「マップ・詳細」タブで確認できます。',paper:'選択した研究の生物学的解説と、公開データ再解析結果・既報の知見との整合性を確認します。',practice:'選択した研究のデータをダウンロードし、Rや生成AIを用いて解析できます。',similar:'選択した研究と代謝物の変動方向が似た研究を探します。',searchmet:'指定した代謝物の変動を比較条件横断で検索します。',statistics:'中心代謝マップの代謝物26種について、変動頻度を比較します。',print:'選択した研究のマップと生物学的解説を、A4横向きの学習シートとして印刷します。',about:'サイトの目的、データの出典、関連論文と解析ツール。'};
 function showView(name,focusTab=false){
   if(!views.includes(name))return;
   hideGloss();
