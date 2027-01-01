@@ -953,12 +953,11 @@ function bindStudyPreviews(root,attr){
   const wrap=b.closest('.similar-table-wrap');if(!wrap)return;
   if(!wrap.parentElement.classList.contains('study-preview-layout')){
    const layout=document.createElement('div'),slot=document.createElement('aside');layout.className='study-preview-layout';slot.className='study-preview-slot';
-   slot.innerHTML='<div class="study-preview-empty"><strong>研究の概要</strong>研究番号にマウスを置くと、ここに研究内容が表示されます。</div>';
+   slot.innerHTML='<div class="study-preview-empty"><strong>研究の概要</strong>研究番号をクリックすると、ここに研究内容が表示されます。</div>';
    wrap.before(layout);layout.append(wrap,slot);
   }
   b.classList.add('study-preview-trigger');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','study-preview');b.removeAttribute('aria-haspopup');
-  b.onpointerenter=e=>{if(e.pointerType!=='touch'&&!narrowPreview())openStudyPreview(b,st);};
-  b.onfocus=()=>{if(!narrowPreview())openStudyPreview(b,st);};
+
   b.onclick=e=>{openStudyPreview(b,st);if(narrowPreview())sharedPreview.scrollIntoView({block:'start'});if(e.detail===0)sharedPreview.querySelector('.study-preview-map')?.focus({preventScroll:true});};
  });
 }
