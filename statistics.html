@@ -113,11 +113,13 @@ header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-wid
 
 .stats-page{max-width:1160px;margin:auto;padding:24px 32px 40px}.stats-page h2{margin:0;font-size:24px}.stats-page .intro{margin-bottom:16px}.stats-page .similar-panel{padding:22px}.stats-page .frequency-name{font-size:14px}.stats-page .frequency-track{height:25px}.stats-page .frequency-chart{max-width:100%}.stats-page .frequency-row,.stats-page .frequency-axis{grid-template-columns:minmax(145px,29%) minmax(0,1fr) 78px}.stats-page .frequency-heading h4{font-size:18px}.stats-page .frequency-value{font-size:14px}.stats-page [hidden]{display:none!important}
 @media(max-width:720px){.stats-page{padding:16px 12px 28px}.stats-page .similar-panel{padding:12px}.stats-page .frequency-row,.stats-page .frequency-axis{grid-template-columns:minmax(95px,39%) minmax(0,1fr) 48px;gap:6px}.stats-page .frequency-name{font-size:11px}.stats-page .frequency-track{height:20px}.stats-page .frequency-value{font-size:12px}}
+
+.study-preview{position:fixed;z-index:1200;width:min(438px,calc(100vw - 24px));max-height:min(72vh,560px);overflow:auto;background:#fff;border:1px solid #bed1cc;box-shadow:0 10px 32px #172c312b;border-radius:11px;padding:15px 17px;color:var(--ink);font-size:13px;line-height:1.55;overflow-wrap:anywhere;text-align:left}.study-preview[hidden]{display:none!important}.study-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.study-preview-head strong{color:var(--teal);font-size:15px}.study-preview-close{border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;padding:4px}.study-preview-title{font-weight:650;color:var(--ink);margin:0 0 9px;font-size:14px}.study-preview dl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 8px;margin:10px 0}.study-preview dt{color:var(--muted)}.study-preview dd{margin:0}.study-preview-summary{margin:8px 0;padding:9px 11px;background:#f0f6f4;border-radius:6px}.study-preview-summary p{margin:4px 0}.study-preview-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.study-preview-actions a{color:var(--teal);font-weight:650}.study-preview-note{margin:6px 0;color:var(--muted);font-size:12px}.study-preview-trigger{cursor:pointer}.study-preview-trigger:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 </style></head><body><header><div class="header-inner"><div class="brand"><div class="brand-icon"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l8 7 8-8M16 16l-7 8m7-8 8 9"/><circle cx="8" cy="9" r="3" fill="#e0efeb"/><circle cx="24" cy="8" r="3" fill="#e0efeb"/><circle cx="16" cy="16" r="3" fill="#e0efeb"/><circle cx="9" cy="24" r="3" fill="#e0efeb"/><circle cx="24" cy="25" r="3" fill="#e0efeb"/></svg></div><div><h1><a class="catalog-home" href="./" aria-label="Immune Metabolism Catalog トップページへ">Immune Metabolism Catalog</a></h1><p>免疫代謝の研究データを中心代謝マップで読み解く</p></div></div><div class="header-actions"><a class="header-about-link" href="./">カタログに戻る</a><a class="header-about-link" href="analysis.html" target="_blank" rel="noopener" title="別タブで開く">データ解析例 ↗</a><a class="header-about-link" href="about.html" target="_blank" rel="noopener" title="別タブで開く">このサイトについて ↗</a></div></div></header>
 <main class="stats-page" aria-busy="true" id="stats-main">
 <div class="intro"><div><h2>統計情報</h2><p>収録された公開研究データの中心代謝における変動頻度を比較します。</p></div></div>
 <section class="panel similar-panel" id="statistics-detail" aria-live="polite"><p role="status">研究データを読み込んでいます…</p></section>
-</main>
+</main><aside id="study-preview" class="study-preview" role="dialog" aria-modal="false" aria-label="研究プレビュー" hidden></aside>
 <script>
 let studies=[];
 const get=id=>document.getElementById(id);
@@ -152,7 +154,7 @@ function exploreFilterRow(r,q,fc,dir='both'){
 }
 function exploreRows(st,scope){return exploreMapRows(st);}
 function exploreLink(st){return '<button type="button" class="detail-link" data-explore-study="'+esc(st.id)+'">'+esc(st.accession)+'</button><div class="similar-note">'+esc(st.cell)+' ／ '+esc(st.condition)+' ['+esc(st.analysis)+']</div>';}
-function exploreBind(root){root.querySelectorAll('[data-explore-study]').forEach(b=>b.onclick=()=>{location.href='./?study='+encodeURIComponent(b.dataset.exploreStudy);});}
+function exploreBind(root){bindStudyPreviews(root,'data-explore-study');}
 function exploreDownload(name,header,rows){
  const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';
  const csv=[header,...rows].map(r=>r.map(quote).join(',')).join('\r\n');
@@ -242,5 +244,64 @@ async function initializeStatistics(){
  }catch(e){console.error(e);get('statistics-detail').innerHTML='<p>統計情報を読み込めませんでした。</p><button class="similar-button" id="stats-retry">再読み込み</button>';get('stats-retry').onclick=()=>location.reload();}
  finally{get('stats-main').setAttribute('aria-busy','false');}
 }
+
+// Research previews: metadata first; curated summaries are loaded only when requested.
+let previewTrigger=null,previewPinned=false,previewTimer=null,previewToken=0;
+const previewPanel=()=>get('study-preview');
+function hideStudyPreview(){
+ clearTimeout(previewTimer);previewToken++;
+ if(previewTrigger)previewTrigger.setAttribute('aria-expanded','false');
+ previewTrigger=null;previewPinned=false;previewPanel().hidden=true;
+}
+function delayHideStudyPreview(){clearTimeout(previewTimer);if(!previewPinned)previewTimer=setTimeout(()=>{if(!previewPanel().matches(':hover')&&!previewTrigger?.matches(':hover')&&!previewPanel().contains(document.activeElement)&&document.activeElement!==previewTrigger)hideStudyPreview();},170);}
+function positionStudyPreview(){
+ if(!previewTrigger||!previewTrigger.isConnected){hideStudyPreview();return;}
+ const panel=previewPanel(),r=previewTrigger.getBoundingClientRect();
+ if(r.bottom<0||r.top>innerHeight){hideStudyPreview();return;}
+ const w=panel.offsetWidth,h=panel.offsetHeight;
+ panel.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
+ const top=r.bottom+h+9<=innerHeight-12?r.bottom+7:r.top-h-7>=12?r.top-h-7:Math.max(12,Math.min(r.bottom+7,innerHeight-h-12));
+ panel.style.top=top+'px';
+}
+function openStudyPreview(button,st,pin=false){
+ clearTimeout(previewTimer);
+ if(previewTrigger===button&&!previewPanel().hidden){if(pin){if(previewPinned){hideStudyPreview();return;}previewPinned=true;}return;}
+ hideStudyPreview();previewTrigger=button;previewPinned=pin;button.setAttribute('aria-expanded','true');
+ const panel=previewPanel(),token=++previewToken,parts=[];
+ const field=(label,value)=>{if(value!==undefined&&value!==null&&String(value).trim())parts.push('<dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd>');};
+ field('細胞種',st.cellDetail||st.cell);field('生物種',st.species);field('処理・刺激',st.treatment);field('対照群'+(st.n?.[0]!=null?' (n='+st.n[0]+')':''),st.control);field('比較群'+(st.n?.[1]!=null?' (n='+st.n[1]+')':''),st.comparison);field('解析ID',st.analysis);
+ const sourceTitle=st.sourceTitle||st.paper||st.title||st.accession;
+ const sourceLink=st.url&&/^https?:\/\//i.test(st.url)?'<a href="'+esc(st.url)+'" target="_blank" rel="noopener">元データ</a>':'';
+ const curated=st.detail!=='bulk';
+ panel.innerHTML='<div class="study-preview-head"><strong>'+esc(st.accession)+' · '+esc(st.repository||'研究情報')+'</strong><button type="button" class="study-preview-close" aria-label="閉じる">×</button></div><p class="study-preview-title">'+esc(sourceTitle)+'</p><dl>'+parts.join('')+'</dl>'+(curated?'<div class="study-preview-summary" id="study-preview-summary"><span class="small-note">研究概要を読み込んでいます…</span></div>':'<p class="study-preview-note">公開データの登録情報に基づく概要（原著未個別照合）。</p>')+'<div class="study-preview-actions"><a class="study-preview-map" href="./?study='+encodeURIComponent(st.id)+'">パスウェイマップを開く →</a>'+sourceLink+'</div>';
+ panel.hidden=false;positionStudyPreview();
+ panel.querySelector('.study-preview-close').onclick=()=>{hideStudyPreview();button.focus({preventScroll:true});hideStudyPreview();};
+ const map=panel.querySelector('.study-preview-map');
+ if(typeof selectStudy==='function'&&typeof showView==='function')map.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();hideStudyPreview();selectStudy(st);showView('map',true);};
+ if(curated){
+  const request=typeof getStudyDetail==='function'?getStudyDetail(st):getJSON('./data/'+st.detail);
+  request.then(d=>{if(token!==previewToken||panel.hidden)return;const box=get('study-preview-summary');if(!box)return;box.innerHTML='<strong>原著の結果・解釈</strong><p>'+esc(d.result||'')+'</p>'+(d.interpretation?'<p>'+esc(d.interpretation)+'</p>':'');positionStudyPreview();}).catch(()=>{if(token===previewToken&&!panel.hidden){const box=get('study-preview-summary');if(box)box.textContent='研究概要を取得できませんでした。元データを参照してください。';positionStudyPreview();}});
+ }
+}
+function bindStudyPreviews(root,attr){
+ if(previewTrigger&&!previewTrigger.isConnected)hideStudyPreview();
+ root.querySelectorAll('['+attr+']').forEach(b=>{
+  const id=b.getAttribute(attr),st=studies.find(s=>String(s.id)===String(id));if(!st)return;
+  b.classList.add('study-preview-trigger');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','study-preview');b.setAttribute('aria-haspopup','dialog');
+  b.onpointerenter=e=>{if(e.pointerType!=='touch')openStudyPreview(b,st);};
+  b.onpointerleave=delayHideStudyPreview;
+  b.onfocus=()=>openStudyPreview(b,st);
+  b.onblur=delayHideStudyPreview;
+  b.onclick=e=>{openStudyPreview(b,st,true);if(e.detail===0&&previewPinned)previewPanel().querySelector('.study-preview-map')?.focus({preventScroll:true});};
+ });
+}
+previewPanel().addEventListener('pointerenter',()=>clearTimeout(previewTimer));
+previewPanel().addEventListener('pointerleave',delayHideStudyPreview);
+previewPanel().addEventListener('focusout',delayHideStudyPreview);
+document.addEventListener('pointerdown',e=>{if(previewTrigger&&!previewPanel().contains(e.target)&&!previewTrigger.contains(e.target))hideStudyPreview();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&previewTrigger){const b=previewTrigger;hideStudyPreview();b.focus({preventScroll:true});hideStudyPreview();}});
+window.addEventListener('resize',()=>{if(previewTrigger)positionStudyPreview();});
+window.addEventListener('scroll',()=>{if(previewTrigger)positionStudyPreview();},{passive:true});
+
 initializeStatistics();
 </script></body></html>
