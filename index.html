@@ -370,9 +370,7 @@ function renderPrint(detail){if(isLiterature(study)){renderLiteraturePrint(detai
 }
 
 let glossary=[],termLookup,termPattern;
-function configureGlossary(values){glossary=values;termLookup=new Map(glossary.flatMap(([label,aliases,def])=>aliases.map(a=>[a,[label,def]])));termPattern=new RegExp([...termLookup.keys()].sort((a,b)=>b.length-a.length).map(a=>{const escaped=a.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\function hideGloss(){}
-
-');return /^[A-Za-z]/.test(a)?'(?<![A-Za-z0-9])'+escaped+'(?![A-Za-z0-9])':escaped}).join('|'),'g');}
+function configureGlossary(values){glossary=values;termLookup=new Map(glossary.flatMap(([label,aliases,def])=>aliases.map(a=>[a,[label,def]])));termPattern=new RegExp([...termLookup.keys()].sort((a,b)=>b.length-a.length).map(a=>{const escaped=a.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&');return /^[A-Za-z]/.test(a)?'(?<![A-Za-z0-9])'+escaped+'(?![A-Za-z0-9])':escaped}).join('|'),'g');}
 let glossActive=null;
 function hideGloss(){const tooltip=get('gloss-tooltip');if(glossActive){glossActive.removeAttribute('aria-describedby');glossActive=null}tooltip.hidden=true}
 function showGloss(button,label,definition){
