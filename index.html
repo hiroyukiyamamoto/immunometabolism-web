@@ -124,9 +124,9 @@ header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-wid
 <div class="legend" id="map-legend"><span><i class="swatch" style="background:#f9d0c6;border-color:#d98d7c"></i>増加</span><span><i class="swatch" style="background:#d4e6f8;border-color:#8db1d4"></i>減少</span><span><i class="swatch" style="background:#e8eeec"></i>変動小</span><span><i class="swatch" style="background:white;border-style:dashed"></i>対応なし / FCなし</span><span>色：log₂ fold change</span><span class="sig-key">★ BH q &lt; 0.05</span></div><div class="stat-strip" id="counts"></div>
 <div class="map-scroll" id="map-scroll"><svg id="map" viewBox="0 0 1060 760" role="group" aria-label="中心代謝パスウェイマップ"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#9aabaa"/></marker></defs></svg></div><div class="map-footer"><span>模式図：中間反応・補因子・細胞内区画の一部を省略。</span><span id="map-footer-note">変動小：|log₂FC| &lt; 0.3（表示上の基準、非有意と同義ではない）</span></div><div class="map-footer"><button type="button" class="detail-link" id="read-guide">論文・生物学的解説を読む →</button></div></div></section>
 <section class="panel tab-panel" id="view-paper" role="tabpanel" aria-labelledby="tab-paper" tabindex="0" hidden><section class="paper-panel" id="guide-detail"></section></section>
-<section class="panel tab-panel" id="view-practice" role="tabpanel" aria-label="選択研究のデータ解析" tabindex="0" hidden><section class="practice-panel" id="practice-detail"></section></section><section class="panel tab-panel" id="view-similar" role="tabpanel" aria-labelledby="tab-similar" tabindex="0" hidden><section class="similar-panel" id="similar-detail"></section></section><section class="panel tab-panel" id="view-searchmet" role="tabpanel" aria-labelledby="tab-searchmet" tabindex="0" hidden><section class="similar-panel" id="met-search-detail"></section></section><section class="panel tab-panel" id="view-print" role="tabpanel" aria-label="印刷プレビュー" tabindex="0" hidden><div class="print-preview-toolbar"><p>A4横向きの学習シート。印刷ダイアログでPDFとして保存できます。</p><button type="button" id="back-from-print">マップに戻る</button><button type="button" class="print-action" id="print-page">印刷・PDF保存</button></div><article class="print-sheet" id="print-sheet"></article></section></div>
+<section class="panel tab-panel" id="view-practice" role="tabpanel" aria-label="選択研究のデータ解析" tabindex="0" hidden><section class="practice-panel" id="practice-detail"></section></section><section class="panel tab-panel" id="view-similar" role="tabpanel" aria-labelledby="tab-similar" tabindex="0" hidden><section class="similar-panel" id="similar-detail"></section></section><section class="panel tab-panel" id="view-searchmet" role="tabpanel" aria-labelledby="tab-searchmet" tabindex="0" hidden><section class="similar-panel" id="met-search-detail"></section></section><section class="panel tab-panel" id="view-print" role="tabpanel" aria-label="印刷プレビュー" tabindex="0" hidden><div class="print-preview-toolbar"><p>A4横向きの研究データ・解説シート。印刷ダイアログでPDFとして保存できます。</p><button type="button" id="back-from-print">マップに戻る</button><button type="button" class="print-action" id="print-page">印刷・PDF保存</button></div><article class="print-sheet" id="print-sheet"></article></section></div>
 <aside class="sidebar"><section class="panel side-card"><h3>選択中の研究</h3><div id="study-detail"></div></section><section class="panel side-card map-only" id="metabolite-detail-card" tabindex="-1"><h3>代謝物の詳細</h3><div id="metabolite-detail" aria-live="polite"></div></section></aside></div>
-</main><div id="gloss-tooltip" class="gloss-tooltip" role="tooltip" hidden></div>
+</main>
 <script>
 let studies=[],literatureStudies=[],literatureComparison=null;
 
@@ -261,9 +261,9 @@ function renderLiteratureComparison(st){
  const supported=assessments.filter(a=>a.status==='consistent'||a.status==='partial').length;
  const reference=assessments.filter(a=>a.status==='reference').length;
  const different=assessments.filter(a=>a.status==='different').length;
- return '<section class="literature-comparison" id="literature-comparison"><h3>再解析結果と既報の整合性</h3><p>選択中の公開データを、コハク酸・イタコン酸に関する8報の原著知見と照合する。論文名から研究ごとの詳しい解説を開けます。<a href="references/index.html?from='+encodeURIComponent(st.id)+'">参考論文一覧</a></p><div class="lc-context"><strong>'+esc(context.label)+'</strong><p>'+esc(context.note)+'</p><p class="lc-summary">濃度方向の整合・部分整合：'+supported+'報 ／ 条件差のある参考一致：'+reference+'報 ／ 異方向：'+different+'報 ／ 判断保留・対象外：'+(assessments.length-supported-reference-different)+'報</p></div><div class="lc-table-wrap"><table class="lc-table"><thead><tr><th>既報の知見・出典</th><th>今回の再解析</th><th>整合性と解釈の限界</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="lc-footnote">判定基準：原著が報告した量の増加に対し、選択した比較のlog₂FCの符号とBH q &lt; 0.05（★）を確認する。比較内のq値は研究間の一致を検定したものではない。刺激・細胞種・時間・局在が異なる場合は直接の整合としない。非有意や未収録を不変と見なさず、濃度からフラックス・酵素活性・因果関係を推定しない。原著に基づく学習用解説（未監修）。</p></section>';
+ return '<section class="literature-comparison" id="literature-comparison"><h3>再解析結果と既報の整合性</h3><p>選択中の公開データを、コハク酸・イタコン酸に関する8報の原著知見と照合する。論文名から研究ごとの詳しい解説を開けます。<a href="references/index.html?from='+encodeURIComponent(st.id)+'">参考論文一覧</a></p><div class="lc-context"><strong>'+esc(context.label)+'</strong><p>'+esc(context.note)+'</p><p class="lc-summary">濃度方向の整合・部分整合：'+supported+'報 ／ 条件差のある参考一致：'+reference+'報 ／ 異方向：'+different+'報 ／ 判断保留・対象外：'+(assessments.length-supported-reference-different)+'報</p></div><div class="lc-table-wrap"><table class="lc-table"><thead><tr><th>既報の知見・出典</th><th>今回の再解析</th><th>整合性と解釈の限界</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="lc-footnote">判定基準：原著が報告した量の増加に対し、選択した比較のlog₂FCの符号とBH q &lt; 0.05（★）を確認する。比較内のq値は研究間の一致を検定したものではない。刺激・細胞種・時間・局在が異なる場合は直接の整合としない。非有意や未収録を不変と見なさず、濃度からフラックス・酵素活性・因果関係を推定しない。原著に基づくAI補助の解説（未監修）。</p></section>';
 }
-function renderPaper(detail){get('read-guide').onclick=()=>showView('paper',true);const summary=`<p class="paper-meta">${esc(study.paperstatus)} ／ ${esc(detail.section)}${study.doi?' ／ DOI: '+esc(study.doi):''}</p><div class="paper-columns"><div><h4>${study.doi?'論文の結果':'データセットと再解析結果'}</h4><p>${esc(detail.result)}</p></div><div><h4>${study.doi?'著者の解釈':'解釈の現状'}</h4><p>${esc(detail.interpretation)}</p></div></div><div class="paper-caution"><strong>今回のマップを読む際の注意：</strong> ${esc(detail.caution)}</div><p class="paper-meta">生成AIによる日本語要約・未監修。原著を確認して追記・修正してください。</p>`;get('guide-detail').innerHTML=`<h3>論文・生物学的解説</h3><p class="paper-title"><a href="${esc(study.paperlink)}" target="_blank" rel="noopener">${esc(study.paper)}</a></p><p class="paper-meta">${esc(study.title)} ／ ${esc(study.condition)}${study.doi?' ／ DOI: '+esc(study.doi):''}</p>${detail.guideHtml?detail.guideHtml+'<details class="guide-q"><summary>原著の結果・著者の解釈（要約）</summary>'+summary+'</details>':summary+'<p class="guide-preview-note">この研究の詳しい学習用解説は今後追加予定です。</p>'}${renderLiteratureComparison(study)}`}
+function renderPaper(detail){get('read-guide').onclick=()=>showView('paper',true);const summary=`<p class="paper-meta">${esc(study.paperstatus)} ／ ${esc(detail.section)}${study.doi?' ／ DOI: '+esc(study.doi):''}</p><div class="paper-columns"><div><h4>${study.doi?'論文の結果':'データセットと再解析結果'}</h4><p>${esc(detail.result)}</p></div><div><h4>${study.doi?'著者の解釈':'解釈の現状'}</h4><p>${esc(detail.interpretation)}</p></div></div><div class="paper-caution"><strong>今回のマップを読む際の注意：</strong> ${esc(detail.caution)}</div><p class="paper-meta">生成AIによる日本語要約（未監修）。解釈・引用にあたっては原著を参照してください。</p>`;get('guide-detail').innerHTML=`<h3>論文・生物学的解説</h3><p class="paper-title"><a href="${esc(study.paperlink)}" target="_blank" rel="noopener">${esc(study.paper)}</a></p><p class="paper-meta">${esc(study.title)} ／ ${esc(study.condition)}${study.doi?' ／ DOI: '+esc(study.doi):''}</p>${detail.guideHtml?detail.guideHtml+'<details class="guide-q"><summary>原著の結果・著者の解釈（要約）</summary>'+summary+'</details>':summary}${renderLiteratureComparison(study)}`}
 
 function renderPractice(){if(isLiterature(study)){get('practice-detail').innerHTML='<h3>データ解析</h3><p><strong>'+esc(evidenceLabel(study))+'</strong></p><p>この原著のサンプル単位データは未収録です。CSVのダウンロード、PCA、変動の統計検定は、個別試料データを収録した研究（A）で利用できます。</p><p><a href="'+esc(study.paperlink)+'" target="_blank" rel="noopener">原著・補足資料を確認する</a></p>';return}
   const matrix=dataPath(study,'matrix');
@@ -314,7 +314,7 @@ function renderPractice(){if(isLiterature(study)){get('practice-detail').innerHT
     'DET <- colnames(X)',
     'SIG <- DET[!is.na(q) & q < 0.05]',
     '',
-    '# 中心代謝マップの報告名に基づく学習用セット',
+    '# 中心代謝マップの報告名に基づく例示セット',
     'M <- list(',m,')',
     'M <- lapply(M, intersect, y = DET)',
     'M <- M[lengths(M) >= 2 & lengths(M) < length(DET)]',
@@ -329,7 +329,7 @@ function renderPractice(){if(isLiterature(study)){get('practice-detail').innerHT
     '}'
   ].join('\n');
   const prompt='mseapca MCP の demo_data を取得し、付属の有意代謝物、測定背景、セットID、識別子を使用して analyze_ora を method="det" で実行してください。q値と重複代謝物を示し、どの代謝経路が候補か、解釈上の注意点とともに日本語で説明してください。';
-  get('practice-detail').innerHTML='<h3>データ解析</h3><p>選択中の研究：<strong>'+esc(study.title)+'</strong>　'+esc(study.condition)+'</p><div class="download-row"><a class="download-button" href="'+esc(matrix)+'" download>代謝物データ行列（CSV）</a><a class="download-button" href="'+esc(diff)+'" download>2群の変動結果（CSV）</a><a class="download-button" href="'+esc(meta)+'" download>サンプル情報（CSV）</a></div><p class="small-note">データ行列は公開データの収録強度値（全群）です。選択中の2群に絞るRコードを掲載しています。CSVは本サイトに静的に収録しているため外部APIは不要です。</p><details><summary>データの出典・解析方法</summary><p class="small-note">公開メタボロームデータの再解析結果を収録しています。log₂FCは同じ研究内の群平均比の対数、p値はWelch検定、q値は比較内BH補正です。原著の統計結果と一致するとは限りません。</p><p class="small-note">先行5比較は手動対応、追加比較は明示した代謝物名・別名の完全一致による暫定対応です。複数候補は除外します。異性体を区別できない項目や別代謝物は除外し、「対応なし」は必ずしも未測定を意味しません。</p></details><h4>RでPCA・ローディング・エンリッチメント解析</h4><p>使用パッケージ：<a href="https://cran.r-project.org/package=loadings" target="_blank" rel="noopener">loadings (CRAN)</a> · <a href="https://cran.r-project.org/package=mseapca" target="_blank" rel="noopener">mseapca (CRAN)</a></p><details open><summary>1. PCAとローディング</summary><p>PCAでサンプルの分布を確認し、PC1と相関する代謝物をローディングと検定で調べます。</p><pre class="code-box">'+esc(pca)+'</pre><p class="small-note">PC1は群差を最大化する軸ではありません。スコア図と寄与率を確認し、必要に応じて他の主成分も検討します。欠損処理・スケーリングは学習用の簡易例です。</p></details><details><summary>2. 代謝物セットエンリッチメント（ORA）</summary><p>どの代謝物セットにPC1の選択代謝物が多いか調べます。上のコードに続けて実行します。</p><pre class="code-box">'+esc(ora)+'</pre><p class="small-note">マップに対応する報告名を使った少数の学習用セットであり、完全なパスウェイデータベースではありません。結果は探索的で、経路の活性化や変動方向を証明しません。</p></details><div class="download-row"><button type="button" id="download-r" class="copy-r">Rサンプルコードをダウンロード</button></div><h4>生成AIでエンリッチメント解析（mseapca MCP）</h4><p><a href="https://hiroyukiyamamoto.github.io/mseapca-mcp/" target="_blank" rel="noopener">mseapca MCP の使い方</a> · <a href="https://github.com/hiroyukiyamamoto/mseapca-mcp" target="_blank" rel="noopener">GitHub</a></p><p>対応するAIクライアントで次のMCPサーバーを登録します。</p><pre class="code-box">https://mseapca-mcp-121643671058.asia-northeast1.run.app/mcp</pre><p>最初は内蔵デモで操作を確認するのがおすすめです。</p><div class="mcp-prompt">'+esc(prompt)+'</div><p class="small-note">実データで行う場合は上の変動結果CSVを渡し、代謝物の識別子を揃え、選択リストと実際の測定背景を指定します。このサイト内でAIやRが実行されるわけではありません。MCPは別サービスであり、このサイトの動作には必要ありません。</p><section id="diff-ora"></section><section id="fluctuator-demo"></section>';
+  get('practice-detail').innerHTML='<h3>データ解析</h3><p>選択中の研究：<strong>'+esc(study.title)+'</strong>　'+esc(study.condition)+'</p><div class="download-row"><a class="download-button" href="'+esc(matrix)+'" download>代謝物データ行列（CSV）</a><a class="download-button" href="'+esc(diff)+'" download>2群の変動結果（CSV）</a><a class="download-button" href="'+esc(meta)+'" download>サンプル情報（CSV）</a></div><p class="small-note">データ行列は公開データの収録強度値（全群）です。選択中の2群に絞るRコードを掲載しています。CSVは本サイトに静的に収録しているため外部APIは不要です。</p><details><summary>データの出典・解析方法</summary><p class="small-note">公開メタボロームデータの再解析結果を収録しています。log₂FCは同じ研究内の群平均比の対数、p値はWelch検定、q値は比較内BH補正です。原著の統計結果と一致するとは限りません。</p><p class="small-note">先行5比較は手動対応、追加比較は明示した代謝物名・別名の完全一致による暫定対応です。複数候補は除外します。異性体を区別できない項目や別代謝物は除外し、「対応なし」は必ずしも未測定を意味しません。</p></details><h4>RでPCA・ローディング・エンリッチメント解析</h4><p>使用パッケージ：<a href="https://cran.r-project.org/package=loadings" target="_blank" rel="noopener">loadings (CRAN)</a> · <a href="https://cran.r-project.org/package=mseapca" target="_blank" rel="noopener">mseapca (CRAN)</a></p><details open><summary>1. PCAとローディング</summary><p>PCAでサンプルの分布を確認し、PC1と相関する代謝物をローディングと検定で調べます。</p><pre class="code-box">'+esc(pca)+'</pre><p class="small-note">PC1は群差を最大化する軸ではありません。スコア図と寄与率を確認し、必要に応じて他の主成分も検討します。欠損処理・スケーリングは簡易的な解析例です。</p></details><details><summary>2. 代謝物セットエンリッチメント（ORA）</summary><p>どの代謝物セットにPC1の選択代謝物が多いか調べます。上のコードに続けて実行します。</p><pre class="code-box">'+esc(ora)+'</pre><p class="small-note">マップに対応する報告名を使った少数の例示セットであり、完全なパスウェイデータベースではありません。結果は探索的で、経路の活性化や変動方向を証明しません。</p></details><div class="download-row"><button type="button" id="download-r" class="copy-r">Rサンプルコードをダウンロード</button></div><h4>生成AIでエンリッチメント解析（mseapca MCP）</h4><p><a href="https://hiroyukiyamamoto.github.io/mseapca-mcp/" target="_blank" rel="noopener">mseapca MCP の使い方</a> · <a href="https://github.com/hiroyukiyamamoto/mseapca-mcp" target="_blank" rel="noopener">GitHub</a></p><p>対応するAIクライアントで次のMCPサーバーを登録します。</p><pre class="code-box">https://mseapca-mcp-121643671058.asia-northeast1.run.app/mcp</pre><p>最初は内蔵デモで操作を確認するのがおすすめです。</p><div class="mcp-prompt">'+esc(prompt)+'</div><p class="small-note">実データで行う場合は上の変動結果CSVを渡し、代謝物の識別子を揃え、選択リストと実際の測定背景を指定します。このサイト内でAIやRが実行されるわけではありません。MCPは別サービスであり、このサイトの動作には必要ありません。</p><section id="diff-ora"></section><section id="fluctuator-demo"></section>';
   renderDifferentialOra(study);renderFluctuatorDemo(study);
   get('download-r').onclick=()=>{const u=URL.createObjectURL(new Blob([pca+'\n\n'+ora+'\n'],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=study.accession+'_pca_msea.R';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 }
@@ -365,50 +365,11 @@ function renderPrint(detail){if(isLiterature(study)){renderLiteraturePrint(detai
     t.textContent=v===undefined?(f?'FCなし':'対応なし'):fmt(v)+(f?.q!=null&&f.q<0.05?' ★':'');t.setAttribute('style','fill:'+pal[2]);
   });
   const sheet=get('print-sheet');
-  const point=detail.printPoint?'<div class="print-point"><strong>学習のポイント：</strong> '+esc(detail.printPoint)+'</div>':'';
-  sheet.innerHTML='<div class="print-heading"><h2>免疫細胞の中心代謝</h2><p><strong>'+esc(study.cell)+' · '+esc(study.title)+'</strong> ／ '+esc(study.condition)+'</p></div><div class="print-columns"><figure class="print-map-figure"><div id="print-map-holder"></div><div class="legend">'+get('map-legend').innerHTML+'</div><figcaption class="print-map-caption">中心代謝の模式図。中間反応・細胞内区画は一部省略。数値は群平均比のlog₂FC、★はBH q &lt; 0.05。対応なしは必ずしも未測定を意味しません。</figcaption></figure><section class="print-explanation"><h3>生物学的解説</h3>'+point+'<h4>'+ (study.doi?'原著論文で報告された結果':'データセットと再解析結果') +'</h4><p>'+esc(detail.result)+'</p><h4>'+(study.doi?'著者の解釈':'解釈の現状')+'</h4><p>'+esc(detail.interpretation)+'</p><h4>マップを読む際の注意</h4><p>'+esc(detail.caution)+'</p><h4>実験条件</h4><p>対照群（n='+study.n[0]+'）：'+esc(study.control)+'<br>比較群（n='+study.n[1]+'）：'+esc(study.comparison)+'</p></section></div><div class="print-reference"><strong>原著・関連資料：</strong> <a href="'+esc(study.paperlink)+'">'+esc(study.paper)+'</a>'+ (study.doi?' ／ DOI: '+esc(study.doi):'') +' ／ データ：'+esc(study.accession)+' ／ 生成AIによる学習用解説（未監修）。原著を参照してください。<br>Immune Metabolism Catalog — https://hiroyukiyamamoto.github.io/immunometabolism-web/</div>';
+  sheet.innerHTML='<div class="print-heading"><h2>免疫細胞の中心代謝</h2><p><strong>'+esc(study.cell)+' · '+esc(study.title)+'</strong> ／ '+esc(study.condition)+'</p></div><div class="print-columns"><figure class="print-map-figure"><div id="print-map-holder"></div><div class="legend">'+get('map-legend').innerHTML+'</div><figcaption class="print-map-caption">中心代謝の模式図。中間反応・細胞内区画は一部省略。数値は群平均比のlog₂FC、★はBH q &lt; 0.05。対応なしは必ずしも未測定を意味しません。</figcaption></figure><section class="print-explanation"><h3>生物学的解説</h3><h4>'+ (study.doi?'原著論文で報告された結果':'データセットと再解析結果') +'</h4><p>'+esc(detail.result)+'</p><h4>'+(study.doi?'著者の解釈':'解釈の現状')+'</h4><p>'+esc(detail.interpretation)+'</p><h4>マップを読む際の注意</h4><p>'+esc(detail.caution)+'</p><h4>実験条件</h4><p>対照群（n='+study.n[0]+'）：'+esc(study.control)+'<br>比較群（n='+study.n[1]+'）：'+esc(study.comparison)+'</p></section></div><div class="print-reference"><strong>原著・関連資料：</strong> <a href="'+esc(study.paperlink)+'">'+esc(study.paper)+'</a>'+ (study.doi?' ／ DOI: '+esc(study.doi):'') +' ／ データ：'+esc(study.accession)+' ／ 生成AIによる解説（未監修）。原著を参照してください。<br>Immune Metabolism Catalog — https://hiroyukiyamamoto.github.io/immunometabolism-web/</div>';
   get('print-map-holder').append(mapped);
 }
 
-let glossary=[],termLookup,termPattern;
-function configureGlossary(values){glossary=values;termLookup=new Map(glossary.flatMap(([label,aliases,def])=>aliases.map(a=>[a,[label,def]])));termPattern=new RegExp([...termLookup.keys()].sort((a,b)=>b.length-a.length).map(a=>{const escaped=a.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&');return /^[A-Za-z]/.test(a)?'(?<![A-Za-z0-9])'+escaped+'(?![A-Za-z0-9])':escaped}).join('|'),'g');}
-let glossActive=null;
-function hideGloss(){const tooltip=get('gloss-tooltip');if(glossActive){glossActive.removeAttribute('aria-describedby');glossActive=null}tooltip.hidden=true}
-function showGloss(button,label,definition){
-  hideGloss();const tooltip=get('gloss-tooltip');glossActive=button;tooltip.replaceChildren();
-  const title=document.createElement('strong');title.textContent=label;tooltip.append(title,document.createTextNode(definition));tooltip.hidden=false;button.setAttribute('aria-describedby','gloss-tooltip');
-  const r=button.getBoundingClientRect(),w=tooltip.offsetWidth,h=tooltip.offsetHeight;
-  tooltip.style.left=Math.max(12,Math.min(r.left+((r.width-w)/2),window.innerWidth-w-12))+'px';
-  tooltip.style.top=(r.bottom+h+12<=window.innerHeight?r.bottom+7:Math.max(8,r.top-h-7))+'px';
-}
-function enhanceGlossary(){
-  hideGloss();const root=get('guide-detail');const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement.closest('a,button,summary,.paper-meta,.guide-note,.guide-preview-note')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
-  const texts=[];while(walker.nextNode())texts.push(walker.currentNode);
-  const seen=new Set();let count=0;
-  for(const node of texts){
-    const value=node.nodeValue;const matches=[...value.matchAll(termPattern)];if(!matches.length)continue;
-    const fragment=document.createDocumentFragment();let from=0;let changed=false;
-    for(const match of matches){
-      const [label,definition]=termLookup.get(match[0]);
-      if(seen.has(label))continue;seen.add(label);
-      fragment.append(document.createTextNode(value.slice(from,match.index)));
-      const b=document.createElement('button');b.type='button';b.className='gloss-trigger';b.textContent=match[0];b.setAttribute('aria-label',match[0]+'：用語解説');
-      b.addEventListener('mouseenter',()=>showGloss(b,label,definition));b.addEventListener('mouseleave',()=>{if(document.activeElement!==b)hideGloss()});
-      b.addEventListener('focus',()=>showGloss(b,label,definition));b.addEventListener('blur',hideGloss);b.addEventListener('click',()=>showGloss(b,label,definition));
-      fragment.append(b);from=match.index+match[0].length;changed=true;count++;
-    }
-    if(changed){fragment.append(document.createTextNode(value.slice(from)));node.replaceWith(fragment)}
-  }
-  if(count){
-    const note=document.createElement('p');note.className='gloss-hint';note.textContent='点線の付いた用語にマウスを乗せるか、タップすると基礎解説が表示されます。';
-    root.querySelector('h3').after(note);
-    const sources=document.createElement('p');sources.className='gloss-hint';sources.innerHTML='用語の参考資料：<a href="https://www.ncbi.nlm.nih.gov/books/NBK27129/" target="_blank" rel="noopener">Janeway Immunobiology</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7786975/" target="_blank" rel="noopener">Metabolic reprogramming in macrophage responses</a>。学習用の簡易解説（未監修）。';root.append(sources);
-  }
-}
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.gloss-trigger'))hideGloss()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hideGloss()});
-window.addEventListener('resize',hideGloss);window.addEventListener('scroll',hideGloss,{passive:true});
-
+function hideGloss(){}
 
 let similarThreshold=1.5,similarMin=3,similarSort='agree',similarPathway='all';
 const similarityPathways={
@@ -511,13 +472,13 @@ function renderStudyText(){
   const st=study,token=++detailRequest;
   hideGloss();get('read-guide').onclick=()=>showView('paper',true);
   const loaded=detailCache.get(st.id);
-  if(loaded){renderPaper(loaded);enhanceGlossary();renderPrint(loaded);get('print-page').disabled=false;return}
+  if(loaded){renderPaper(loaded);renderPrint(loaded);get('print-page').disabled=false;return}
   get('print-page').disabled=true;
   get('guide-detail').innerHTML='<p class="detail-load-note">論文解説を読み込んでいます…</p>';
   get('print-sheet').innerHTML='<p class="detail-load-note">印刷用の解説を読み込んでいます…</p>';
   getStudyDetail(st).then(detail=>{
     if(token!==detailRequest||study.id!==st.id)return;
-    renderPaper(detail);enhanceGlossary();renderPrint(detail);get('print-page').disabled=false;
+    renderPaper(detail);renderPrint(detail);get('print-page').disabled=false;
   }).catch(()=>{
     if(token!==detailRequest||study.id!==st.id)return;
     const message='<p class="detail-load-note">研究解説を読み込めませんでした。</p><button class="similar-button" type="button" data-retry-detail>再読み込み</button>';
@@ -527,8 +488,8 @@ function renderStudyText(){
 }
 async function initializeCatalog(){
   try{
-    const [catalog,profiles,terms,comparison]=await Promise.all([getJSON('./data/catalog-all.json.gz'),getJSON('./data/profiles-all.json.gz'),getJSON('./data/glossary.json'),getJSON('./data/literature-comparisons.json')]);
-    if(!Array.isArray(catalog)||!catalog.length||!Array.isArray(terms)||new Set(catalog.map(st=>st.id)).size!==catalog.length)throw Error('一覧データの形式が不正です');
+    const [catalog,profiles,comparison]=await Promise.all([getJSON('./data/catalog-all.json.gz'),getJSON('./data/profiles-all.json.gz'),getJSON('./data/literature-comparisons.json')]);
+    if(!Array.isArray(catalog)||!catalog.length||new Set(catalog.map(st=>st.id)).size!==catalog.length)throw Error('一覧データの形式が不正です');
     const allRecords=catalog.map(st=>{
       const profile=profiles[st.id];
       if(!profile||!profile.features||!profile.data||!(st.detail==='bulk'||/^studies\/[A-Za-z0-9_-]+\.json$/.test(st.detail)))throw Error('研究データが不足しています: '+st.id);
@@ -536,7 +497,6 @@ async function initializeCatalog(){
     });
     studies=allRecords.filter(s=>!isLiterature(s));literatureStudies=allRecords.filter(isLiterature);literatureComparison=comparison;
     if(!studies.length||!comparison?.references?.every(ref=>literatureStudies.some(st=>st.id===ref.id)))throw Error('照合用文献データの形式が不正です');
-    configureGlossary(terms);
     get('study-count').textContent=new Set(studies.map(s=>s.accession)).size+'研究 ／ '+studies.length+'比較 ／ 参照原著 '+literatureStudies.length+'報';
     get('cell').innerHTML=[...new Set(studies.map(s=>s.cell))].map(c=>'<option>'+esc(c)+'</option>').join('');
     const params=new URLSearchParams(location.search),requested=params.get('study'),requestedView=params.get('view');const initial=studies.find(s=>String(s.id)===requested);if(initial)selectStudy(initial);else setStudyOptions();setZoom(1);
@@ -669,7 +629,7 @@ get('download-map-svg').onclick=downloadMapSVG;
 
 const tabs=['map','paper','searchmet','similar'];
 const views=[...tabs,'practice','print'];
-const viewDescriptions={map:'研究条件を選択して代謝物の変動を表示します。代謝物を選択すると右側の詳細が更新されます。',paper:'選択した研究の生物学的解説と、公開データ再解析結果・既報の知見との整合性を確認します。',practice:'選択した研究のデータをダウンロードし、Rや生成AIを用いて解析できます。',similar:'選択した研究と代謝物の変動方向が似た研究を探します。',searchmet:'指定した代謝物の変動を比較条件横断で検索します。',statistics:'中心代謝マップの代謝物26種について、変動頻度を比較します。',print:'選択した研究のマップと生物学的解説を、A4横向きの学習シートとして印刷します。'};
+const viewDescriptions={map:'研究条件を選択して代謝物の変動を表示します。代謝物を選択すると右側の詳細が更新されます。',paper:'選択した研究の生物学的解説と、公開データ再解析結果・既報の知見との整合性を確認します。',practice:'選択した研究のデータをダウンロードし、Rや生成AIを用いて解析できます。',similar:'選択した研究と代謝物の変動方向が似た研究を探します。',searchmet:'指定した代謝物の変動を比較条件横断で検索します。',statistics:'中心代謝マップの代謝物26種について、変動頻度を比較します。',print:'選択した研究のマップと生物学的解説を、A4横向きの研究データ・解説シートとして印刷します。'};
 function showView(name,focusTab=false){
   if(!views.includes(name))return;
   hideGloss();
@@ -859,7 +819,7 @@ function differentialOraCode(st,q,fc,dir,method){
  'DET <- unique(id[ok])',
  'hit <- ok & q < '+q+' & fc != 0'+(fc>0?' & abs(fc) >= log2('+fc+')':'')+(dir==='up'?' & fc > 0':dir==='down'?' & fc < 0':''),
  'SIG <- unique(id[hit])',
- '# 中心代謝の学習用セット（未測定のメンバーを含む・MCPと同一）',
+ '# 中心代謝の例示セット（未測定のメンバーを含む・MCPと同一）',
  'M <- list(\n'+M+'\n)',
  '# Rで同じ定義、同じ入力を使って再現',
  'if (length(SIG) == 0L || length(SIG) >= length(DET)) stop("有効なSIG/DETが不足しています")',
@@ -879,7 +839,7 @@ function differentialOraCode(st,q,fc,dir,method){
 }
 function renderDifferentialOra(st){
  const root=get('diff-ora');if(!root)return;
- root.innerHTML='<h4>Differential profile による ORA</h4><p>2群比較の変動結果を直接使い、PCAを行わずに解析します。RとMCPで同じ背景・選択条件・学習用セットを使えます。</p><div class="ora-references"><strong>mseapca の関連プレプリント</strong><ul><li>山本博之（2024）<a href="https://doi.org/10.51094/jxiv.954" target="_blank" rel="noopener noreferrer">検出されない代謝物を考慮したOver-Representation Analysis</a>（Jxiv・本デモのORA手法）</li></ul></div><div class="similar-controls explore-controls"><label>選択方向<select id="dora-dir"><option value="both">増加・減少</option><option value="up">増加のみ</option><option value="down">減少のみ</option></select></label><label>有意性<select id="dora-q"><option value="0.05">BH q &lt; 0.05</option><option value="0.01">BH q &lt; 0.01</option></select></label><label>変動倍率<select id="dora-fc">'+exploreControlOptions()+'</select></label><label>ORA方式<select id="dora-method"><option value="det">det：測定背景</option><option value="all">all：セットの全メンバー</option><option value="est_weighted">est_weighted：未検出補正</option><option value="est_shrink">est_shrink：縮小推定</option><option value="est_naive">est_naive：未検出補正</option></select></label></div><p class="small-note" id="dora-summary">入力は変動結果CSVです。検定可能な項目をDET、条件を満たす項目をSIGとします。</p><details><summary>R（mseapca）で実行</summary><pre class="code-box" id="dora-code"></pre><button type="button" class="similar-button" id="dora-r">Differential ORA Rコードをダウンロード</button></details><details><summary>mseapca MCPで実行</summary><p>mseapca MCPが登録されたAIクライアントに、下の入力JSONを渡します。</p><div class="download-row"><button type="button" class="similar-button" id="dora-json">MCP入力JSONを作成・ダウンロード</button></div><pre class="mcp-prompt" id="dora-prompt"></pre></details><p class="small-note">学習用セットは中心代謝6セットです。全メンバーを維持して未検出補正を比較します（allのみSIGをセットの全メンバーに限定）が、網羅的なパスウェイデータベースではありません。実研究では代謝物識別子を確認し、MCPの公開セットや適切な参照セットを利用してください。選択項目が少ない場合や一致が少ない場合は解釈を保留します。ORAは経路活性を直接示しません。</p>';
+ root.innerHTML='<h4>Differential profile による ORA</h4><p>2群比較の変動結果を直接使い、PCAを行わずに解析します。RとMCPで同じ背景・選択条件・例示セットを使えます。</p><div class="ora-references"><strong>mseapca の関連プレプリント</strong><ul><li>山本博之（2024）<a href="https://doi.org/10.51094/jxiv.954" target="_blank" rel="noopener noreferrer">検出されない代謝物を考慮したOver-Representation Analysis</a>（Jxiv・本デモのORA手法）</li></ul></div><div class="similar-controls explore-controls"><label>選択方向<select id="dora-dir"><option value="both">増加・減少</option><option value="up">増加のみ</option><option value="down">減少のみ</option></select></label><label>有意性<select id="dora-q"><option value="0.05">BH q &lt; 0.05</option><option value="0.01">BH q &lt; 0.01</option></select></label><label>変動倍率<select id="dora-fc">'+exploreControlOptions()+'</select></label><label>ORA方式<select id="dora-method"><option value="det">det：測定背景</option><option value="all">all：セットの全メンバー</option><option value="est_weighted">est_weighted：未検出補正</option><option value="est_shrink">est_shrink：縮小推定</option><option value="est_naive">est_naive：未検出補正</option></select></label></div><p class="small-note" id="dora-summary">入力は変動結果CSVです。検定可能な項目をDET、条件を満たす項目をSIGとします。</p><details><summary>R（mseapca）で実行</summary><pre class="code-box" id="dora-code"></pre><button type="button" class="similar-button" id="dora-r">Differential ORA Rコードをダウンロード</button></details><details><summary>mseapca MCPで実行</summary><p>mseapca MCPが登録されたAIクライアントに、下の入力JSONを渡します。</p><div class="download-row"><button type="button" class="similar-button" id="dora-json">MCP入力JSONを作成・ダウンロード</button></div><pre class="mcp-prompt" id="dora-prompt"></pre></details><p class="small-note">例示セットは中心代謝6セットです。全メンバーを維持して未検出補正を比較します（allのみSIGをセットの全メンバーに限定）が、網羅的なパスウェイデータベースではありません。実研究では代謝物識別子を確認し、MCPの公開セットや適切な参照セットを利用してください。選択項目が少ない場合や一致が少ない場合は解釈を保留します。ORAは経路活性を直接示しません。</p>';
  const config=()=>({q:Number(get('dora-q').value),fc:Number(get('dora-fc').value),dir:get('dora-dir').value,method:get('dora-method').value});
  const prompt=()=>{const c=config();return '添付のMCP入力JSONを使い、mseapca MCPの analyze_ora を method="'+c.method+'" で実行してください。significant、detected、identifier、custom_sets をそのまま使用し、q値、重複代謝物、照合状況、背景の定義を日本語で示してください。'+(c.method==='all'?'allではSIGはセット全体のメンバーに限定済みです。他方式と比較する場合は、detを選択して元のSIGを含むJSONを取得してください。':'次に同じ入力・セットで det、all、est_weighted、est_shrink（lambda=5）を比較してください。allのみ significant をセットの全メンバーとの共通部分に限定してください。')+' 経路活性を断定しないでください。必要ならReactome・PathBank・WikiPathwaysなどの公開セットを別解析として提案し、識別子を確認してください。';};
  const refresh=()=>{const c=config();get('dora-code').textContent=differentialOraCode(st,c.q,c.fc,c.dir,c.method);get('dora-prompt').textContent=prompt();};
