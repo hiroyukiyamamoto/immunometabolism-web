@@ -66,8 +66,8 @@ header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-wid
 .map-mode .sidebar{display:none}
 .map-mode .map-scroll,.map-detail-mode .map-scroll{min-width:0}
 .map-detail-mode .container{max-width:none}
-.map-detail-mode .layout{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:14px}
-.map-detail-mode .sidebar{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);align-items:start;gap:14px}
+.map-detail-mode .layout{grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:14px}
+.map-detail-mode .sidebar{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:14px}
 .map-detail-mode .sidebar>.side-card{min-width:0;overflow-wrap:anywhere}
 .map-detail-mode .map-scroll svg{min-width:0}
 .map-detail-mode .node-label{font-size:14px}
@@ -75,7 +75,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-wid
 .map-detail-mode .side-card{padding:14px}
 @media(max-width:1050px){
   .map-detail-mode .layout{grid-template-columns:minmax(0,1fr)}
-  .map-detail-mode .sidebar{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .map-detail-mode .sidebar{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
   .map-detail-mode .sidebar{grid-template-columns:minmax(0,1fr)}
@@ -331,9 +331,9 @@ function renderLiteratureDetail(){
  const quantitativeRows=studies.filter(s=>!isLiterature(s)).map(s=>'<tr><td><button class="detail-link" data-study="'+esc(s.id)+'">'+esc(s.accession)+'</button><div class="small-note">'+esc(s.condition)+'</div></td><td style="color:'+palette(s.data[selected])[2]+'">'+fmt(s.data[selected])+'</td></tr>').join('');
  get('metabolite-detail').innerHTML='<div class="detail-title"><h4>'+esc(n.name)+'</h4></div><p class="small-note">'+esc(n.ja)+' ／ '+esc(n.pathway)+'</p><div class="metric"><span>'+esc(evidenceLabel(study))+'</span><strong style="color:'+pal[2]+';font-size:20px">'+esc(observationLabel(o))+'</strong>'+(o?'<div class="kv"><span>局在</span><strong>'+esc(o.location)+'</strong></div>'+(o.fold?'<div class="kv"><span>log₂（報告倍率）</span><strong>'+Math.log2(o.fold).toFixed(2)+'</strong></div>':'')+'<p class="small-note">'+esc(o.note)+'</p><p class="small-note">根拠：'+esc(o.source)+'</p>':'<p class="small-note">この原著における知見は現時点で収録されていません。未測定・不変を意味しません。</p>')+'<span>p/q値・試料単位データ：未収録</span></div>'+relatedLiteratureTable()+'<div class="eyebrow" style="margin-top:14px">公開データ再解析（A）</div><div class="mini-table-scroll"><table class="mini-table"><thead><tr><th>研究</th><th>log₂FC</th></tr></thead><tbody>'+quantitativeRows+'</tbody></table></div><div class="info-note">原著報告の知見と再解析結果は区別して表示します。局在や処理条件が異なる場合は直接比較できません。</div>';bindStudyLinks();
 }
-function renderDetail(){if(isLiterature(study)){renderLiteratureDetail();return}const n=byId[selected],v=study.data[selected],f=study.features[selected],cat=category(v),status={up:'増加',down:'減少',same:'変動小',none:f?'FC算出不可':'対応なし'}[cat],clr=palette(v)[2];let matched=studies.filter(s=>s.features[selected]);let rows=matched.slice(0,100).map(s=>`<tr><td><button class="detail-link" data-study="${s.id}">${esc(s.accession)}</button><div style="color:#74838a">${esc(s.condition)}</div></td><td style="color:${palette(s.data[selected])[2]}">${fmt(s.data[selected])}${s.features[selected]?.q!=null&&s.features[selected].q<.05&&s.data[selected]!==undefined?' ★':''}</td></tr>`).join('');get('metabolite-detail').innerHTML=`<div class="detail-title"><h4>${esc(n.name)}</h4></div><p class="small-note">${esc(n.ja)}</p><div class="kv"><span>関連経路</span><strong>${esc(n.pathway)}</strong></div><div class="metric"><span>log₂ fold change</span><strong style="color:${clr}">${fmt(v)}</strong><span>${status}</span><div class="kv"><span>Welch p値</span><strong>${stat(f?.p)}</strong></div><div class="kv"><span>BH q値</span><strong>${stat(f?.q)}</strong></div><div class="kv"><span>元の代謝物名</span><strong>${esc(f?.reported||'—')}</strong></div></div><div class="eyebrow">${matched.length}比較の対応あり（先頭最大100件）</div><button type="button" class="similar-button" id="search-selected-met">この代謝物の全比較を検索</button><div class="mini-table-scroll"><table class="mini-table"><thead><tr><th>研究・比較</th><th>log₂FC</th></tr></thead><tbody>${rows}</tbody></table></div>${relatedLiteratureTable()}<div class="info-note">★ BH q &lt; 0.05、FC算出可能な項目。代謝物量の変動はフラックスを直接示しません。</div>`;get('metabolite-detail').querySelectorAll('[data-study]').forEach(b=>b.addEventListener('click',()=>{const s=studies.find(x=>x.id===b.dataset.study);selectStudy(s)}))}
+function renderDetail(){if(isLiterature(study)){renderLiteratureDetail();return}const n=byId[selected],v=study.data[selected],f=study.features[selected],cat=category(v),status={up:'増加',down:'減少',same:'変動小',none:f?'FC算出不可':'対応なし'}[cat],clr=palette(v)[2];get('metabolite-detail').innerHTML=`<div class="detail-title"><h4>${esc(n.name)}</h4></div><p class="small-note">${esc(n.ja)}</p><div class="kv"><span>関連経路</span><strong>${esc(n.pathway)}</strong></div><div class="metric"><span>log₂ fold change</span><strong style="color:${clr}">${fmt(v)}</strong><span>${status}</span><div class="kv"><span>Welch p値</span><strong>${stat(f?.p)}</strong></div><div class="kv"><span>BH q値</span><strong>${stat(f?.q)}</strong></div><div class="kv"><span>元の代謝物名</span><strong>${esc(f?.reported||'—')}</strong></div></div>`;}
 function selectNode(id){selected=id;renderMap();renderDetail()}
-document.addEventListener('click',e=>{if(e.target.closest('#search-selected-met')){metSearch.scope='map';metSearch.node=selected;metSearch.page=0;showView('searchmet',true);}});
+
 
 
 function renderLiteraturePrint(detail){
@@ -654,7 +654,7 @@ function renderAbout(){
 }
 
 const views=['map','mapdetail','paper','practice','similar','searchmet','statistics','print','about'];
-const viewDescriptions={mapdetail:'マップ、選択中の研究、代謝物の詳細を横に並べて確認します。代謝物を選択すると詳細が更新されます。',map:'研究条件を選択して代謝物の変動を大きなマップに表示します。詳しい情報は「マップ・詳細」タブで確認できます。',paper:'選択した研究の生物学的解説と、公開データ再解析結果・既報の知見との整合性を確認します。',practice:'選択した研究のデータをダウンロードし、Rや生成AIを用いて解析できます。',similar:'選択した研究と代謝物の変動方向が似た研究を探します。',searchmet:'指定した代謝物の変動を比較条件横断で検索します。',statistics:'中心代謝マップの代謝物26種について、変動頻度を比較します。',print:'選択した研究のマップと生物学的解説を、A4横向きの学習シートとして印刷します。',about:'サイトの目的、データの出典、関連論文と解析ツール。'};
+const viewDescriptions={mapdetail:'左のマップと、右の研究情報・代謝物詳細を確認します。代謝物を選択すると詳細が更新されます。',map:'研究条件を選択して代謝物の変動を大きなマップに表示します。詳しい情報は「マップ・詳細」タブで確認できます。',paper:'選択した研究の生物学的解説と、公開データ再解析結果・既報の知見との整合性を確認します。',practice:'選択した研究のデータをダウンロードし、Rや生成AIを用いて解析できます。',similar:'選択した研究と代謝物の変動方向が似た研究を探します。',searchmet:'指定した代謝物の変動を比較条件横断で検索します。',statistics:'中心代謝マップの代謝物26種について、変動頻度を比較します。',print:'選択した研究のマップと生物学的解説を、A4横向きの学習シートとして印刷します。',about:'サイトの目的、データの出典、関連論文と解析ツール。'};
 function showView(name,focusTab=false){
   if(!views.includes(name))return;
   hideGloss();
